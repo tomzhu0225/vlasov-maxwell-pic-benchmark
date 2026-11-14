@@ -1,0 +1,53 @@
+{
+  "status": "enclosed",
+  "duration_ps": 160.11076569511297,
+  "target_steps": 48,
+  "source": "../gaussian-faces-refined-01/coefficients.csv",
+  "flux_sha256": "f9b7303adc0cad7c0838d8190183a46fe31c960e31afe2ff6a0fa7a71c61991c",
+  "continuous_linear_predictions": {
+    "full": {
+      "absolute_upper_J": 4.155883344339773e-06,
+      "relative_upper": 9.607440617663897e-05,
+      "witness": [
+        [
+          2,
+          0,
+          0
+        ],
+        284
+      ]
+    },
+    "pulse": {
+      "absolute_upper_J": 4.648634517837657e-05,
+      "relative_upper": 0.00107147182877343,
+      "witness": [
+        [
+          2,
+          0,
+          0
+        ],
+        287
+      ]
+    },
+    "frozen": {
+      "absolute_upper_J": 0.0018195177815065115,
+      "relative_upper": 0.03646482451351588,
+      "witness": [
+        [
+          0,
+          2,
+          0
+        ],
+        287
+      ]
+    }
+  },
+  "constant_harmonic_upper": 0.017912535041129683,
+  "piecewise_constant_upper": 0.002033599048499037,
+  "nominal_terminal_change_J": [
+    -0.0018182672045857285,
+    -0.001816456271770194
+  ],
+  "best_constant_uniform_lower": 0.017893722052720384,
+  "smallest_constant_lower_over_corners": 0.007823542741384068
+}

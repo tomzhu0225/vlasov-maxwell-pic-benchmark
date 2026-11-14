@@ -1,0 +1,20 @@
+Reviewer software for 'Reusing formal Vlasov–Maxwell proofs to certify plasma solver outputs'
+
+Extract this archive to an empty directory. The verification commands below use Python 3.11 or later and run offline. The enclosed README files describe the inputs, outputs and assumptions.
+
+Reproduce the WarpX and Smilei benchmark and the energy and probe checks:
+    python3 -m zipfile -e Reproducible-benchmark.zip released-benchmark
+    cd released-benchmark/benchmark
+    python3 -B -S verify.py
+    python3 -B -S verify.py --all
+
+The original Research-artifact.zip is enclosed byte-for-byte in the portable release under the filename Conservation-reference.zip. Its SHA-256 is f692b5a91462df050a8f20a4c3113b796fdb7d6d1342bf7c833e94be56a46bab. See released-benchmark/benchmark/README.txt for reference intervals, the field and energy predictor, native reproducibility and solver build instructions.
+
+From the root of the outer archive, check the reduced-model proof inputs and replay the two-profile design:
+    python3 -B -S generalized-optimality/verify.py
+    python3 -B -S observable-compression/replay_selection.py evidence/Generalized-optimality-source.zip
+
+Audit the independent full-state WarpX timing from archived process output:
+    python3 -B -S full-state-midpoint/audit_timings.py evidence/WarpX-midpoint-study.zip
+
+The raw equal-timestep control is in evidence/WarpX-equal-step-control.zip. full-state-pilot, full-state-midpoint and full-state-equal-step contain the protocols, analysis drivers and result records for the separate full-state study. Re-running large native particle simulations requires rebuilding the relevant upstream software and a suitable compute host. Existing license notices and provenance records are included with their respective archives.
