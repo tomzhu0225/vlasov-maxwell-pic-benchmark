@@ -1,0 +1,185 @@
+{
+  "binary_sha256": "6e7fab7f3e9f1dc8fd649e6130c4f1f20c6019616f20d4134e047eb4288ebf66",
+  "deck_sha256": "b30447989061ab6d05ed7957d7ba07df69faae87139826449e6c6fa93c53210a",
+  "protocol_sha256": "5b1ac235b908bc1dfe02c0b2109eda9a5d9f9757bb01d4cba4c7861062f53098",
+  "loading_script_sha256": "fb4d41a5b0037a42cc9f0509a06e6be5f8ecdd6ea87991c690fc6179be85c4a1",
+  "runs": {
+    "single_4171_32": {
+      "particles": 2048,
+      "seconds_observed": 0.6399624170007883,
+      "files": {
+        "markers.npz": "76e301be25f3d5d10251db4eeee421e0ab1064fdc02ff58242cda64a4c4f787c",
+        "ParticleBinning0.h5": "2f054b7963b0c5d5988d38d4adfcbf1bae63cc8cb00f0dd4d208e2579eb5c076",
+        "Fields0.h5": "c6c8f96515fe7e5ade9616b96ff2728a452f6997bd24cf20a2f0c4edd014e109",
+        "scalars.txt": "4ac99725ae719e4166b2728dc38db7c590e7965ed20308b45b14604ddffa0ba1",
+        "run.log": "9546cbc1d740be5568143fa343f693acdbdfd9f05e78f050ccce92a233618b80"
+      }
+    },
+    "single_4171_128": {
+      "particles": 8192,
+      "seconds_observed": 0.659051743998134,
+      "files": {
+        "markers.npz": "6019b839d6c6dca4445f6b580fe7845b7df9fa156fb2352efa0c1ff282d7c02c",
+        "ParticleBinning0.h5": "dd42f97daa8ddca46486d9a1453007aaa094c61e4636ff98320803c080440fcf",
+        "Fields0.h5": "9d62a89bfc2f25c42e9ddc9b31ef0caf32647f3c0fce8a51bc43682fa2bd1190",
+        "scalars.txt": "0adb85877a656b8b4752e12a2f295dbb5b56dfacc100b6f35f734ea153976022",
+        "run.log": "7436f4c10831a78d89a2ef429fcd814af1850c01fd2a5f1c74721cbb5e08b200"
+      }
+    },
+    "single_4171_512": {
+      "particles": 32768,
+      "seconds_observed": 0.7749195489996055,
+      "files": {
+        "markers.npz": "67b020e64e2a80450836e33b1125f51658e92a83b8935959290b79132424ae20",
+        "ParticleBinning0.h5": "472098e897718256eeaed21ef896ecb75346a753cf113825260e0b19bc27d68b",
+        "Fields0.h5": "4941a2e3ca3014454ba1074b8e5e1e422d3bf9538e9a205257652d6e99bcff99",
+        "scalars.txt": "c9c06785eb62507acd56151f6bfa780eaec972c6abcde0228ff11384385bfd90",
+        "run.log": "be76c575a8a78179a22ea69a5f97670b7c46403f1c829ba05bfe1a6ab7a9b7df"
+      }
+    },
+    "single_4171_2048": {
+      "particles": 131072,
+      "seconds_observed": 1.2994969510000374,
+      "files": {
+        "markers.npz": "ef2cac0330ac32fab618a58a479a66708127aa598a75ada7eaf2939a02762970",
+        "ParticleBinning0.h5": "2d7bdea138b84e7e705bbb09a499aa63fb21f01429c9c16bb1130b74ad0740a3",
+        "Fields0.h5": "754bdb5b23bbd22340f5633e9ec7d9cebb15d1bf8b6bdacd57123402d4c27de3",
+        "scalars.txt": "431ef32580b1e24a0a823df563548a51496c3b9e7df4c34f96685a2422f0a013",
+        "run.log": "69d10bc9601ca626ff1c63fd1cce2cf68247d23f957e655cde4d94f21cf0390d"
+      }
+    },
+    "single_8263_32": {
+      "particles": 2048,
+      "seconds_observed": 0.6134173310019833,
+      "files": {
+        "markers.npz": "40c5ea108c561d8c9f100c704916050cb93ab026778d00545cc1d6509d2ae608",
+        "ParticleBinning0.h5": "dbdd2579dca708127d4e970117dbbbc2505bc8ae333c5f2a0374b3e539d3b273",
+        "Fields0.h5": "8c321ed5acdbdd4f2f952807b7289104a81fb862b33617754163349f6b8704d8",
+        "scalars.txt": "6a399dd60e8d0077b9236adf204d5f9e6d8dc2430f550b72251187634c440d97",
+        "run.log": "429e07c7052a3ddfe6e6cd64eefe556da38097e2b0e59d34a864cb7fb5945c34"
+      }
+    },
+    "single_8263_128": {
+      "particles": 8192,
+      "seconds_observed": 0.6351362579989654,
+      "files": {
+        "markers.npz": "595b847e67965dad5a31125440611620284ac0b46e69066b0a4e217a041cfdd4",
+        "ParticleBinning0.h5": "e85285f7d14935ed33a8971de37d90caab08e1a68a31cbdd3dc7effd4b932bc6",
+        "Fields0.h5": "93ede8dc45f25fbd0edff871b1551741cae329c6e4eee7ab9f0f38871493c9de",
+        "scalars.txt": "4fd9f1dc421457d3797c0dc1f3b63ed0c374a551f9534f7cfc784af599ebe10d",
+        "run.log": "f4dfe9b2cdccc6394aaa6f5de94c65527628a1b9122f9f588e69d3b1f9d138a3"
+      }
+    },
+    "single_8263_512": {
+      "particles": 32768,
+      "seconds_observed": 0.7760913090023678,
+      "files": {
+        "markers.npz": "cd915752186a0dc1a5a14134b981cda521defa14d1b12663031ab98c7ab07c81",
+        "ParticleBinning0.h5": "1469de6a21a1da554a388022b26924364ed8082d1c9ca1b24573f7ef38ca3bd7",
+        "Fields0.h5": "e937d89002d2015d6676f8f8d6bf3c94e20406948dff96d7fed21d347d94e9e8",
+        "scalars.txt": "c638aa1d3b32eb2cdaf0e2a46a801a5fb713ac59e56fb8ab743a6b3411871fe6",
+        "run.log": "6be07e8206ed9b8400a52a2c850cbbd41bfcbbfa43b2d0bfec4e7a0dcfa8ef85"
+      }
+    },
+    "single_8263_2048": {
+      "particles": 131072,
+      "seconds_observed": 1.3075294970003597,
+      "files": {
+        "markers.npz": "32665b2a75af1aa229fb3f32448cf6768e67093523f8d2e4ff73ca41db790530",
+        "ParticleBinning0.h5": "84c02a66f440231512e1b75c1134841902202a9313ee483a0f5a21ad8b765751",
+        "Fields0.h5": "e1eff58029b0e70b6e51dd875a8a80c489d62b99fd96747aed68da6eff6f2c60",
+        "scalars.txt": "6a7c9b9e0ba0392e882be31b8b5520e2d57cb2a2a10b7e1de9211454df24787e",
+        "run.log": "a7b9463333467ae3501cf9aff931ab8354661473fab43d0f87fbb2d05ac344bf"
+      }
+    },
+    "double_4171_32": {
+      "particles": 2048,
+      "seconds_observed": 0.6144770210012211,
+      "files": {
+        "markers.npz": "69ee526bb7d91ae79c7b6ad84fc62dc46af87f510fbeddcb44e1c142c0b22519",
+        "ParticleBinning0.h5": "12b3e896dd72d4961d44da410748cd53801ed463af9a10cdf1cfc3fa0ad60818",
+        "Fields0.h5": "297088dfe02021d6953af3d4e0c3c8de011f5e6fde7be0bfdf1e23a2fd434f54",
+        "scalars.txt": "9e195f46a9ea74d4906c6ccf24ba348bc0fd00dbbed5ab116ad1f8a2ced5286d",
+        "run.log": "504500ac6da948ffa157b34e130add0abe2d3a480c115cfe237c68bfcf014230"
+      }
+    },
+    "double_4171_128": {
+      "particles": 8192,
+      "seconds_observed": 0.6437757389976468,
+      "files": {
+        "markers.npz": "f9258e4cd8b8a643603abc9294c8a3d7710178483d5b92dc214fab224fc816ae",
+        "ParticleBinning0.h5": "9cd63696cf8de9016e67cf9d7171eeba2fdb49e2730825fa97ae0d25343fb6ff",
+        "Fields0.h5": "7157661914f6c7d14023d20c9e13646b1d50e36135514fed00da06b569136f09",
+        "scalars.txt": "0953265a65960d088aa4581be30523ac852c6a87378a44233e2f434ade78b537",
+        "run.log": "5e454b3015a01e42fae344b98a7222123cd1ef89a85f8cf839bd51ec567bab78"
+      }
+    },
+    "double_4171_512": {
+      "particles": 32768,
+      "seconds_observed": 0.77563174199895,
+      "files": {
+        "markers.npz": "3c992aabfb345678d37e19d05d991244860685bb6a09570c4972e642183575c2",
+        "ParticleBinning0.h5": "74e069e72fbe16d01e2ff0e69d6d07ca8b2f2d59c336d5ba501b17045ff1637d",
+        "Fields0.h5": "9a3f6814fe9ffbc779f3c8e6051bd921653daf660421982180187d273cf77a84",
+        "scalars.txt": "361d350165c14ddf187328aa73cd044b8e9daaae0d94225fc15251474ff1433b",
+        "run.log": "29142569ff1b597b5741f9aa3662b9900da4bf127e82b97c326366f32fcc42c2"
+      }
+    },
+    "double_4171_2048": {
+      "particles": 131072,
+      "seconds_observed": 1.3126010110026982,
+      "files": {
+        "markers.npz": "fc156683460f8263df2d059f95e4d5268e40346accb3ae602ff8d6339aead28e",
+        "ParticleBinning0.h5": "eeae6d737b168138b5e2509325a8261fa805a6011a93edf703f87654b242f4e9",
+        "Fields0.h5": "11a40880e74d67e54975b515260b99fc6c9cff8cdc2274c8994e2a2669ce1c91",
+        "scalars.txt": "c92074bca1cdee23b0cbd7fcc5a54560e876ad88bd79dfbd95f82ee71dbf251c",
+        "run.log": "5be19fda86b81e8767172a29a745ea8430ff54193a1bcc10ee6910e6c774d184"
+      }
+    },
+    "double_8263_32": {
+      "particles": 2048,
+      "seconds_observed": 0.6108817729982547,
+      "files": {
+        "markers.npz": "4ae3997a0011913fb61d91628b9a241ec580db1a724692663970aa2e979b4696",
+        "ParticleBinning0.h5": "2ed2d3e5e4c3d515eb597c20603b8770104ed31a33f83f705fcb896df774dcce",
+        "Fields0.h5": "08ab175282ed9a328aee4849144aa2c88f57a816aca7eadf476904b79b0cee4c",
+        "scalars.txt": "a6af60978a672bada32f74c07eeea372a6dbfa8d3f675b7943e40d79dd605bdb",
+        "run.log": "028e49476916240680076e709bbdda1c4e2bb6cca7537f0a8117e02ed31d801a"
+      }
+    },
+    "double_8263_128": {
+      "particles": 8192,
+      "seconds_observed": 0.6396189379993302,
+      "files": {
+        "markers.npz": "32cd8943f19c4444adc0c8722e5172d82e8090aee37ea5f1dcebeafd7031c13a",
+        "ParticleBinning0.h5": "22face20191836d5a78b9a78a0f0725216677fcff7afbef1d45ea69c3c2a879d",
+        "Fields0.h5": "1f77d8be3b58e8149b79c0460aae711f6a30f16c7fb3e4d6ea68077442de6774",
+        "scalars.txt": "6b6888f9da4b79b167922c54bf5503602eb75246d48694b70e69470eb6150561",
+        "run.log": "8a49f3acf5e38393111a0b2fb801e5d001fde8b7d4bea9137d49d9e4d9557bd6"
+      }
+    },
+    "double_8263_512": {
+      "particles": 32768,
+      "seconds_observed": 0.7765080309982295,
+      "files": {
+        "markers.npz": "8eb182921da1f323ebb029d86ceba30c3a6082aa92293c52cb06ac875bb4f78e",
+        "ParticleBinning0.h5": "8dae8c5b6b0efba2b10eb91a1750bfc4d283379bb88b8ae685c57eb13d017531",
+        "Fields0.h5": "d5af7842a275510c58484360be3241c051ad428eb082af0dd1b119f4566cdf90",
+        "scalars.txt": "ed199d691e6692be48a921a805d546b58c1d91f539affc50b7eb4ccb6b853efb",
+        "run.log": "4daed5423937c09dab96a14171c0eda32980e12159ad19d80471b3fb85d8d1f2"
+      }
+    },
+    "double_8263_2048": {
+      "particles": 131072,
+      "seconds_observed": 1.3222166189989366,
+      "files": {
+        "markers.npz": "f59f9bce3f4f236e0b8ba6c1495063049bac7206ac59714458e9c10c847bd9c1",
+        "ParticleBinning0.h5": "0ff1d3b0e8750c12086c27295ec0bdbe8099a39620d741044fbc3a62070a291f",
+        "Fields0.h5": "b2966dad6cd3f2109308f1503fdba4c02661f9ddb2e3fd23f50c38da4bb4d5b3",
+        "scalars.txt": "316baf44b74098df9eefff51f8c892f5b66c5abe06fe91e9fd65e60b9f2e51e4",
+        "run.log": "1f54c9e7de2245a4e1a8a8d068032ad252508e9e86d89d060412fe218aa60c14"
+      }
+    }
+  },
+  "readout_sha256": "17ec6d696d2141f9b7ed4877f6f41ef894004be76ca7c4813e1ae7511a494ef7"
+}

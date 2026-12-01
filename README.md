@@ -1,27 +1,40 @@
-# Vlasov–Maxwell plasma solver benchmark
+# Vlasov–Maxwell plasma solver benchmark (v2.0.0)
 
-This is the companion software for *Reusing formal Vlasov–Maxwell proofs to certify plasma solver outputs*. It tests the energy inside an observation box and the signed magnetic field at two probes in a three-dimensional plasma. Before signals from the particles reach those locations, the initial fields determine what a simulation should measure.
+Companion software, Lean 4 formal proofs, archived campaign outputs, and figure-reproduction scripts for *Reusing formal Vlasov–Maxwell proofs to audit plasma simulations*.
 
-**[Download the complete benchmark, version 1.0.0](https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/download/v1.0.0/Supplementary-Software.zip)** (163 MiB). The [release page](https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/tag/v1.0.0) lists the archive and its SHA-256 checksum. GitHub's automatic “Source code” downloads contain the small example below. Use **Supplementary-Software.zip** for the full study.
+## Repository layout
 
-### Predict a measurement
-
-The `benchmark/reference/` directory in this repository contains the standalone predictor and the reference tables it reads. With Python 3.11 or later, run from the root of this checkout:
-
-```sh
-python3 -B -S benchmark/reference/predict.py --number 200000000000 --tesla 0.05 --hot-fraction 0.4 --light-mm 48
-```
-
-The output is one CSV row of energy and magnetic predictions with lower and upper bounds. Here `--light-mm 48` means the time for light to travel 48 mm (about 160.11 ps). It is a time coordinate, not the probe position. Omit it for the 49-point history. The [fixed protocol](benchmark/protocol.json) gives the physical setup.
-
-### Reproduce the paper
-
-Download **Supplementary-Software.zip**, extract it, and follow its README. The same [instructions are readable here](REPRODUCE.txt). The archive includes:
-
-| Question | Where to start after extraction |
+| Directory | Contents |
 | --- | --- |
-| Do the WarpX and Smilei fields and energy agree with the continuum predictions? Do two coarse runs recover the parameters? | Extract `Reproducible-benchmark.zip`; see `benchmark/README.txt` and run `verify.py --all` from that directory. |
-| How many shared time profiles are needed at the stated accuracy? | `generalized-optimality/verify.py` and `observable-compression/replay_selection.py` use the supplied proof and numerical records. |
-| How fast was the separate implicit WarpX prototype when both methods met the accuracy criteria? | `full-state-midpoint/audit_timings.py` replays the comparison from archived run logs. This timing used numerical reference grids. |
+| `lean/` | Self-contained Lean 4.34.1 Lake project (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `build_all.py`) with all 16 downstream oracle and `Certified*` modules plus the 54-module Apache-2.0 upstream `OAI/Analysis/VlasovMaxwell` subset |
+| `benchmark/` | Exterior continuum predictor (`reference/predict.py`), protocol, upstream licenses, and archived WarpX/Smilei exterior results |
+| `phase-space-audit/` | Collisionless phase-volume occupancy scorer, 1D1V/6D marker-floor library (`cloud_bounds.py`), and offline replay (`verify.py`) |
+| `campaigns/eulerian/` | 1D1V conservative Strang-split Eulerian remap (`run_eulerian_4mesh.py`, `exp1_beam_plasma_1d.py`) and archived 3-mesh JSON |
+| `campaigns/merging/` | Smilei 2D Maxwell–Jüttner Weibel, WarpX 1D2V thinning, verbatim Smilei v5.1 `tst1d_17` merging deck, and outward Arb capacity scripts |
+| `campaigns/nonlinear-3d/` | Arbitrary-precision Arb (`python-flint`) enclosures and Smilei 3D laser–plasma and pulse-free pair campaigns (`pilot4_verify.py`, `verify_flint.py`) |
+| `campaigns/divcleaner/` | WarpX `ProjectionDivCleaner` PEC/PMC audit (`run_pec_compat_patched.py`), equal-marker control runner, and WarpX baseline threshold check (`check_warpx_energy_thresholds.py`) |
+| `campaigns/provenance/` | Deduplicated 951-receipt Simjecture provenance summary and 10-catch SHA-256 ledger (`result4_catches.json`) |
+| `figures/` | Scripts reproducing main Figs. 1–5 (`reproduce_all.py`) and Excel source-data workbooks (`figures/source-data/Figure-1..5-source-data.xlsx`) |
 
-The archive checks run offline with the Python standard library. Building Lean proofs from source or rerunning the native simulations has additional dependencies documented in the archive. The `benchmark/licenses/` directory preserves upstream notices. See [CITATION.cff](CITATION.cff) for the benchmark citation; the Simjecture software used to track the work is cited separately in the paper.
+## Quick start
+
+1. **Reproduce all five main figures and source-data Excel workbooks** (Python 3.11+, `numpy`, `scipy`, `matplotlib`):
+   ```sh
+   python3 -B figures/reproduce_all.py
+   ```
+2. **Run fast offline verification checks**:
+   ```sh
+   python3 -B benchmark/reference/predict.py --number 200000000000 --tesla 0.05 --hot-fraction 0.4 --light-mm 48
+   python3 -B campaigns/divcleaner/check_warpx_energy_thresholds.py
+   python3 -B campaigns/eulerian/run_eulerian_4mesh.py --check --fast
+   python3 -B campaigns/nonlinear-3d/pilot4_verify.py
+   ```
+3. **Compile all Lean 4.34.1 oracle proofs from source**:
+   ```sh
+   cd lean
+   lake exe cache get
+   lake build
+   ```
+   For offline compilation against prebuilt Mathlib and `OAI` `.olean` trees, see `lean/README.txt` and `lean/build_all.py`.
+
+See [REPRODUCE.txt](REPRODUCE.txt) for full replay details, [VERSIONS.md](VERSIONS.md) for pinned upstream revisions, [LICENSE](LICENSE) for license notices, and [CITATION.cff](CITATION.cff) for citation metadata.

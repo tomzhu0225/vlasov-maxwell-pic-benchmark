@@ -1,0 +1,14 @@
+{
+  "scope": "Specified after the longitudinal experiments, before any three-dimensional occupancy run.",
+  "family": "Compact counterstreaming pair plasma with identical initial positions and opposite momenta. For each species the initial phase density is proportional to the cube of the positive part of one minus the squared ellipsoidal radius.",
+  "position_semiaxes": [1,0.75,0.625],
+  "momentum_semiaxes": [0.5,0.375,0.25],
+  "electron_drift": [0.7,0.2,-0.1],
+  "component_mass": 4,
+  "box_side":8, "mesh_cells_per_side":32, "step":0.0625,
+  "particle_counts_per_species":[8192,32768,131072,524288],
+  "seeds":[137,941], "snapshot_steps":[0,8,16,24,32],
+  "diagnostic_subdivisions":[2,4,6],
+  "cell_origin":"Fixed at the initial electron centroid in position and momentum. In each coordinate the bin width is its initial semiaxis divided by the number of subdivisions.",
+  "decision":"Flag an electron readout if any of the five snapshots exceeds the sharp continuum mass limit by more than 0.005 of initial electron mass."
+}

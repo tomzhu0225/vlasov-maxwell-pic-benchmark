@@ -1,0 +1,15 @@
+{
+  "scope": "Exploratory Eulerian benchmarks; the following Smilei comparisons were specified after the Eulerian pilot and before their native outputs were read.",
+  "target": "Largest excess of reported mass in any union of k equal-volume diagnostic cells above the collisionless upper bound, as a fraction of initial species mass.",
+  "decision": "Flag if any of the 13 snapshots exceeds the continuum allowance by more than 0.005 of the initial mass. Passing is consistency with the one-sided test.",
+  "families": ["single", "double"],
+  "domain_length": 8,
+  "momentum_window": [-4,4],
+  "times": [0,1,2,3,4,5,6,7,8,9,10,11,12],
+  "smilei": {
+    "mesh": 64, "step": 0.0625, "particle_boundary": "periodic", "ion_background": "uniform immobile",
+    "particles_per_cell": [32,128,512,2048], "scramble_seeds": [4171,8263],
+    "diagnostic_grids": [[64,128],[32,64]]
+  },
+  "eulerian": {"meshes":[[32,64],[64,128],[128,256]], "step":0.0625, "methods":["superbee","mc"]}
+}

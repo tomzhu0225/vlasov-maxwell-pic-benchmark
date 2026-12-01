@@ -1,0 +1,1139 @@
+{
+  "total_wall_s": 21.955711809001514,
+  "lean_verbatim_checks": {
+    "YeeAxial.lean::theorem zero_axial_all_steps": {
+      "found": true,
+      "line": 95
+    },
+    "YeeAxial.lean::def Compatible": {
+      "found": true,
+      "line": 64
+    },
+    "YeeAxial.lean::theorem compatible_step": {
+      "found": true,
+      "line": 67
+    },
+    "LocalizedWindow.lean::theorem cone_agreement": {
+      "found": true,
+      "line": 83
+    },
+    "LocalizedWindow.lean::theorem localized_cone_energy": {
+      "found": true,
+      "line": 13
+    },
+    "LocalizedWindow.lean::theorem protected_probe": {
+      "found": true,
+      "line": 142
+    },
+    "PhaseOccupancy.lean::theorem marker_floor_sharp": {
+      "found": true,
+      "line": 81
+    },
+    "PhaseOccupancy.lean::theorem rvm_mass_cap": {
+      "found": true,
+      "line": 65
+    }
+  },
+  "warpx_cpp_source_citations": {
+    "ProjectionDivCleaner_cpp_sha256": "2e2a90077e40da1b90aeb7e9942f9df578ccad7fcae771fb7ae6d3d6c033ae69",
+    "ProjectionDivCleaner_cpp_identical_2611_vs_dev": true,
+    "ProjectionDivCleaner_L167_PEC_to_Dirichlet": "{FieldBoundaryType::PEC, LinOpBCType::Dirichlet},",
+    "ProjectionDivCleaner_L168_Neumann_PMC_to_Neumann": "{FieldBoundaryType::Neumann, LinOpBCType::Neumann}, // Note that PMC is the same as Neumann",
+    "ProjectionDivCleaner_L169_Periodic_to_Periodic": "{FieldBoundaryType::Periodic, LinOpBCType::Periodic},",
+    "ProjectionDivCleaner_L176_bcmap_abort_guard": "if (itlo == bcmap.end() || ithi == bcmap.end()) {",
+    "ProjectionDivCleaner_L309_3D_Bz_DownwardDz": "Bz_arr(i,j,k) += T::DownwardDz(sol_arr, coefs_z, n_coefs_z, i, j, k);",
+    "WarpX_cpp_dev_L1225_default_clean_true": "m_do_initial_div_cleaning = true;",
+    "WarpX_cpp_2611_L1217_default_clean_true": "m_do_initial_div_cleaning = true;",
+    "WarpXInitData_L902_ProjectionCleanDivB": "WarpX::ProjectionCleanDivB();",
+    "WarpXInitData_L1008_ApplyBfieldBoundary": "ApplyBfieldBoundary(lev, PatchType::fine, SubcyclingHalf::FirstHalf, 0.0);",
+    "CartesianYeeAlgorithm_L162_2D_DownwardDy_zero": "return 0._rt; // 1D and 2D Cartesian: derivative along y is 0"
+  },
+  "preflight_hazard_matrix": {
+    "default_pml": {
+      "warpx_config": {
+        "dims": 3,
+        "solver": "yee",
+        "field_bc": "pml",
+        "B_ext_grid_init_style": "parse_b_ext_grid_function",
+        "do_initial_div_cleaning_requested": "default",
+        "do_initial_div_cleaning_effective": true
+      },
+      "status": "BLOCK_HAZARD",
+      "hazards": [
+        {
+          "id": "DEFECT_A_DEFAULT_CLEAN_OPEN_BC_ABORT",
+          "severity": "FATAL",
+          "source_ref": "WarpX.cpp:1213-1226 + ProjectionDivCleaner.cpp:166-181",
+          "detail": "m_do_initial_div_cleaning resolves to TRUE (default) for parse_b_ext_grid_function + yee, which hard-aborts on 'pml'. Exporting 2D-Fourier-projected openPMD B + setting warpx.do_initial_div_cleaning = 0 avoids both the abort and monopole drift."
+        }
+      ],
+      "recommended_remediation": "Run pic_preflight.py --export-warpx-h5 projected_B.h5 and configure: warpx.B_ext_grid_init_style = read_from_file, warpx.read_fields_from_path = projected_B.h5, warpx.do_initial_div_cleaning = 0."
+    },
+    "default_pec": {
+      "warpx_config": {
+        "dims": 3,
+        "solver": "yee",
+        "field_bc": "pec",
+        "B_ext_grid_init_style": "parse_b_ext_grid_function",
+        "do_initial_div_cleaning_requested": "default",
+        "do_initial_div_cleaning_effective": true
+      },
+      "status": "BLOCK_HAZARD",
+      "hazards": [
+        {
+          "id": "DEFECT_B_3D_MLMG_AXIAL_SYMMETRY_BREAK",
+          "severity": "HIGH",
+          "source_ref": "ProjectionDivCleaner.cpp:208,309",
+          "detail": "3D isotropic MLMG projection updates Bz += DownwardDz(phi), breaking YeeAxial.Compatible (Bz(0)=0) by ~1.3e-4 B_r on z-localized transverse pulses."
+        },
+        {
+          "id": "DEFECT_C_PEC_DIRICHLET_MONOPOLE_LAYER",
+          "severity": "CRITICAL",
+          "source_ref": "ProjectionDivCleaner.cpp:167 + WarpXInitData.cpp:902,1008",
+          "detail": "WarpX maps FieldBoundaryType::PEC -> LinOpBCType::Dirichlet (swapped E/B duality), injecting spurious wall |Bn| that ApplyBfieldBoundary then zeroes, creating a permanent boundary-shell divB monopole layer (+18% worse in 3D, +27.5% worse in 2D)."
+        }
+      ],
+      "recommended_remediation": "Run pic_preflight.py --export-warpx-h5 projected_B.h5 and configure: warpx.B_ext_grid_init_style = read_from_file, warpx.read_fields_from_path = projected_B.h5, warpx.do_initial_div_cleaning = 0."
+    },
+    "default_pmc": {
+      "warpx_config": {
+        "dims": 3,
+        "solver": "yee",
+        "field_bc": "pmc",
+        "B_ext_grid_init_style": "parse_b_ext_grid_function",
+        "do_initial_div_cleaning_requested": "default",
+        "do_initial_div_cleaning_effective": true
+      },
+      "status": "WARN_HAZARD",
+      "hazards": [
+        {
+          "id": "DEFECT_B_3D_MLMG_AXIAL_SYMMETRY_BREAK",
+          "severity": "HIGH",
+          "source_ref": "ProjectionDivCleaner.cpp:208,309",
+          "detail": "3D isotropic MLMG projection updates Bz += DownwardDz(phi), breaking YeeAxial.Compatible (Bz(0)=0) by ~1.3e-4 B_r on z-localized transverse pulses."
+        },
+        {
+          "id": "DEFECT_C_PMC_NEUMANN_TANGENTIAL_BREAK",
+          "severity": "HIGH",
+          "source_ref": "ProjectionDivCleaner.cpp:168",
+          "detail": "WarpX maps FieldBoundaryType::PMC/Neumann -> LinOpBCType::Neumann (swapped E/B duality), allowing tangential grad_t(phi) != 0 and amplifying near-wall |Bt| by ~5.6x."
+        }
+      ],
+      "recommended_remediation": "Run pic_preflight.py --export-warpx-h5 projected_B.h5 and configure: warpx.B_ext_grid_init_style = read_from_file, warpx.read_fields_from_path = projected_B.h5, warpx.do_initial_div_cleaning = 0."
+    },
+    "remediated_pml_read_from_file": {
+      "warpx_config": {
+        "dims": 3,
+        "solver": "yee",
+        "field_bc": "pml",
+        "B_ext_grid_init_style": "read_from_file",
+        "do_initial_div_cleaning_requested": "0",
+        "do_initial_div_cleaning_effective": false
+      },
+      "status": "PASS",
+      "hazards": [],
+      "recommended_remediation": "Run pic_preflight.py --export-warpx-h5 projected_B.h5 and configure: warpx.B_ext_grid_init_style = read_from_file, warpx.read_fields_from_path = projected_B.h5, warpx.do_initial_div_cleaning = 0."
+    }
+  },
+  "openpmd_export": {
+    "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/research/path2-explore/wave2-warpx-divcleaner/projected_B_L42_h1.5.h5",
+    "L_um": 42.0,
+    "h_um": 1.5,
+    "grid_n": 56,
+    "halfcell_shape": [
+      117,
+      117,
+      117
+    ],
+    "raw_h_divB_max_Br": 0.0003438336625696259,
+    "proj_h_divB_max_Br": 2.220446049250313e-16,
+    "energy_shift_pct": -0.00012827932464381665
+  },
+  "bc_matrix_9x2x2": {
+    "26.07": {
+      "3d": {
+        "pml": {
+          "dims": 3,
+          "bc": "pml",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.19101302799390396,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "absorbing_silver_mueller": {
+          "dims": 3,
+          "bc": "absorbing_silver_mueller",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.10557345699635334,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "damped": {
+          "dims": 3,
+          "bc": "damped",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11161393499787664,
+          "t0_orth_B_Br": null,
+          "reason": "See Backtrace.0.0 file for details"
+        },
+        "open": {
+          "dims": 3,
+          "bc": "open",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11291872400033753,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field open boundary conditions are only implemented for the"
+        },
+        "pec": {
+          "dims": 3,
+          "bc": "pec",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.026249175003613345,
+          "t0_orth_B_Br": 6.026380300244112e-05,
+          "reason": "OK"
+        },
+        "pmc": {
+          "dims": 3,
+          "bc": "pmc",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.026699670997913927,
+          "t0_orth_B_Br": 0.00010432000775516465,
+          "reason": "OK"
+        },
+        "neumann": {
+          "dims": 3,
+          "bc": "neumann",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.026139066001633182,
+          "t0_orth_B_Br": 0.00010432000775516465,
+          "reason": "OK"
+        },
+        "periodic": {
+          "dims": 3,
+          "bc": "periodic",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.025967029003368225,
+          "t0_orth_B_Br": 5.39384122927156e-05,
+          "reason": "OK"
+        },
+        "none": {
+          "dims": 3,
+          "bc": "none",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02498548400035361,
+          "t0_orth_B_Br": 0.00010432000775516465,
+          "reason": "OK"
+        }
+      },
+      "2d": {
+        "pml": {
+          "dims": 2,
+          "bc": "pml",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11178744400240248,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "absorbing_silver_mueller": {
+          "dims": 2,
+          "bc": "absorbing_silver_mueller",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.10562264100008179,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "damped": {
+          "dims": 2,
+          "bc": "damped",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11892784100200515,
+          "t0_orth_B_Br": null,
+          "reason": "See Backtrace.0.0 file for details"
+        },
+        "open": {
+          "dims": 2,
+          "bc": "open",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11524704600014957,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field open boundary conditions are only implemented for the"
+        },
+        "pec": {
+          "dims": 2,
+          "bc": "pec",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02508509499602951,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "pmc": {
+          "dims": 2,
+          "bc": "pmc",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02366240000264952,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "neumann": {
+          "dims": 2,
+          "bc": "neumann",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.026294529998267535,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "periodic": {
+          "dims": 2,
+          "bc": "periodic",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02375913300056709,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "none": {
+          "dims": 2,
+          "bc": "none",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.023791949002770707,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        }
+      }
+    },
+    "26.11": {
+      "3d": {
+        "pml": {
+          "dims": 3,
+          "bc": "pml",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.19314536000456428,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "absorbing_silver_mueller": {
+          "dims": 3,
+          "bc": "absorbing_silver_mueller",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.1202544920015498,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "damped": {
+          "dims": 3,
+          "bc": "damped",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.12023981400125194,
+          "t0_orth_B_Br": null,
+          "reason": "See Backtrace.0.0 file for details"
+        },
+        "open": {
+          "dims": 3,
+          "bc": "open",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.1278980959978071,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field open boundary conditions are only implemented for the"
+        },
+        "pec": {
+          "dims": 3,
+          "bc": "pec",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02679632500075968,
+          "t0_orth_B_Br": 6.0263803002446406e-05,
+          "reason": "OK"
+        },
+        "pmc": {
+          "dims": 3,
+          "bc": "pmc",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.025963002000935376,
+          "t0_orth_B_Br": 0.00010432000775517227,
+          "reason": "OK"
+        },
+        "neumann": {
+          "dims": 3,
+          "bc": "neumann",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.02703644100256497,
+          "t0_orth_B_Br": 0.00010432000775517227,
+          "reason": "OK"
+        },
+        "periodic": {
+          "dims": 3,
+          "bc": "periodic",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.025802726006077137,
+          "t0_orth_B_Br": 5.3938412292713605e-05,
+          "reason": "OK"
+        },
+        "none": {
+          "dims": 3,
+          "bc": "none",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.026111573999514803,
+          "t0_orth_B_Br": 0.00010432000775517227,
+          "reason": "OK"
+        }
+      },
+      "2d": {
+        "pml": {
+          "dims": 2,
+          "bc": "pml",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.11883443300030194,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "absorbing_silver_mueller": {
+          "dims": 2,
+          "bc": "absorbing_silver_mueller",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.1058262869992177,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or"
+        },
+        "damped": {
+          "dims": 2,
+          "bc": "damped",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.10391813299793284,
+          "t0_orth_B_Br": null,
+          "reason": "See Backtrace.0.0 file for details"
+        },
+        "open": {
+          "dims": 2,
+          "bc": "open",
+          "default_clean": true,
+          "returncode": 1,
+          "aborted": true,
+          "wall_s": 0.1043361760021071,
+          "t0_orth_B_Br": null,
+          "reason": "ERROR   : Field open boundary conditions are only implemented for the"
+        },
+        "pec": {
+          "dims": 2,
+          "bc": "pec",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.012514297995949164,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "pmc": {
+          "dims": 2,
+          "bc": "pmc",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.012628305004909635,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "neumann": {
+          "dims": 2,
+          "bc": "neumann",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.01256079699669499,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "periodic": {
+          "dims": 2,
+          "bc": "periodic",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.012147851004556287,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        },
+        "none": {
+          "dims": 2,
+          "bc": "none",
+          "default_clean": true,
+          "returncode": 0,
+          "aborted": false,
+          "wall_s": 0.014518028001475614,
+          "t0_orth_B_Br": 0.0,
+          "reason": "OK"
+        }
+      }
+    }
+  },
+  "psatd_damped_check": {
+    "returncode": 0,
+    "wall_s": 0.031989532995794434,
+    "skipped_with_warning": true
+  },
+  "defect_c_cli_2607_2611": {
+    "26.07": {
+      "3d_pec_c0": {
+        "dims": 3,
+        "bc": "pec",
+        "clean": 0,
+        "wall_s": 0.03089456199813867,
+        "t0": {
+          "global_max": 0.552177617218828,
+          "interior_max": 0.5521776172188279,
+          "boundary_max": 0.552177617218828
+        },
+        "t4": {
+          "global_max": 0.5521776172188279,
+          "interior_max": 0.5521776172188277,
+          "boundary_max": 0.5521776172188279
+        }
+      },
+      "3d_pec_c1": {
+        "dims": 3,
+        "bc": "pec",
+        "clean": 1,
+        "wall_s": 0.031099412000912707,
+        "t0": {
+          "global_max": 0.6516297925645707,
+          "interior_max": 8.711878673459376e-13,
+          "boundary_max": 0.6516297925645707
+        },
+        "t4": {
+          "global_max": 0.6516297925645705,
+          "interior_max": 8.712677309397477e-13,
+          "boundary_max": 0.6516297925645705
+        }
+      },
+      "3d_pmc_c1": {
+        "dims": 3,
+        "bc": "pmc",
+        "clean": 1,
+        "wall_s": 0.030109721003100276,
+        "t0": {
+          "global_max": 2.1411041520119716e-12,
+          "interior_max": 2.1411041520119716e-12,
+          "boundary_max": 8.883642424194947e-13
+        },
+        "t4": {
+          "global_max": 2.1412243992915054e-12,
+          "interior_max": 2.1412243992915054e-12,
+          "boundary_max": 8.884411352391902e-13
+        }
+      },
+      "3d_periodic_c1": {
+        "dims": 3,
+        "bc": "periodic",
+        "clean": 1,
+        "wall_s": 0.03026188899821136,
+        "t0": {
+          "global_max": 1.4518271423088824e-12,
+          "interior_max": 1.4518271423088824e-12,
+          "boundary_max": 1.0851547810134425e-12
+        },
+        "t4": {
+          "global_max": 1.4518863709611322e-12,
+          "interior_max": 1.4518863709611322e-12,
+          "boundary_max": 1.0851601626385607e-12
+        }
+      },
+      "2d_pec_c0": {
+        "dims": 2,
+        "bc": "pec",
+        "clean": 0,
+        "wall_s": 0.024845162995916326,
+        "t0": {
+          "global_max": 0.5629954162768543,
+          "interior_max": 0.5629954162768542,
+          "boundary_max": 0.5629954162768543
+        },
+        "t4": {
+          "global_max": 0.5629954162768543,
+          "interior_max": 0.5629954162768542,
+          "boundary_max": 0.5629954162768543
+        }
+      },
+      "2d_pec_c1": {
+        "dims": 2,
+        "bc": "pec",
+        "clean": 1,
+        "wall_s": 0.02917105599772185,
+        "t0": {
+          "global_max": 0.7177343363127274,
+          "interior_max": 1.516537373617155e-13,
+          "boundary_max": 0.7177343363127274
+        },
+        "t4": {
+          "global_max": 0.7177343363127274,
+          "interior_max": 1.5180400526902666e-13,
+          "boundary_max": 0.7177343363127274
+        }
+      },
+      "2d_pmc_c1": {
+        "dims": 2,
+        "bc": "pmc",
+        "clean": 1,
+        "wall_s": 0.03255005800019717,
+        "t0": {
+          "global_max": 1.3675588324803407e-12,
+          "interior_max": 1.2822834831996833e-12,
+          "boundary_max": 1.3675588324803407e-12
+        },
+        "t4": {
+          "global_max": 1.367581175911599e-12,
+          "interior_max": 1.28229678429086e-12,
+          "boundary_max": 1.367581175911599e-12
+        }
+      }
+    },
+    "26.11": {
+      "3d_pec_c0": {
+        "dims": 3,
+        "bc": "pec",
+        "clean": 0,
+        "wall_s": 0.030090613996435422,
+        "t0": {
+          "global_max": 0.5521776172188281,
+          "interior_max": 0.5521776172188277,
+          "boundary_max": 0.5521776172188281
+        },
+        "t4": {
+          "global_max": 0.5521776172188281,
+          "interior_max": 0.5521776172188276,
+          "boundary_max": 0.5521776172188281
+        }
+      },
+      "3d_pec_c1": {
+        "dims": 3,
+        "bc": "pec",
+        "clean": 1,
+        "wall_s": 0.031628318000002764,
+        "t0": {
+          "global_max": 0.6516297925644416,
+          "interior_max": 7.533133099818622e-13,
+          "boundary_max": 0.6516297925644416
+        },
+        "t4": {
+          "global_max": 0.6516297925644416,
+          "interior_max": 7.533985464456135e-13,
+          "boundary_max": 0.6516297925644416
+        }
+      },
+      "3d_pmc_c1": {
+        "dims": 3,
+        "bc": "pmc",
+        "clean": 1,
+        "wall_s": 0.03176624800107675,
+        "t0": {
+          "global_max": 8.468898338785412e-14,
+          "interior_max": 8.468898338785412e-14,
+          "boundary_max": 7.222806805253754e-14
+        },
+        "t4": {
+          "global_max": 8.470209668996969e-14,
+          "interior_max": 8.470209668996969e-14,
+          "boundary_max": 7.225429465676866e-14
+        }
+      },
+      "3d_periodic_c1": {
+        "dims": 3,
+        "bc": "periodic",
+        "clean": 1,
+        "wall_s": 0.02893585999845527,
+        "t0": {
+          "global_max": 1.451708110703734e-12,
+          "interior_max": 1.451708110703734e-12,
+          "boundary_max": 1.0851388633652022e-12
+        },
+        "t4": {
+          "global_max": 1.451799903818543e-12,
+          "interior_max": 1.451799903818543e-12,
+          "boundary_max": 1.0851650899694333e-12
+        }
+      },
+      "2d_pec_c0": {
+        "dims": 2,
+        "bc": "pec",
+        "clean": 0,
+        "wall_s": 0.01621778499975335,
+        "t0": {
+          "global_max": 0.5629954162768543
+        },
+        "t4": {
+          "global_max": 0.5629954162768543
+        }
+      },
+      "2d_pec_c1": {
+        "dims": 2,
+        "bc": "pec",
+        "clean": 1,
+        "wall_s": 0.017848062998382375,
+        "t0": {
+          "global_max": 0.717734336312697
+        },
+        "t4": {
+          "global_max": 0.717734336312697
+        }
+      },
+      "2d_pmc_c1": {
+        "dims": 2,
+        "bc": "pmc",
+        "clean": 1,
+        "wall_s": 0.017836961000284646,
+        "t0": {
+          "global_max": 5.797194165759996e-13
+        },
+        "t4": {
+          "global_max": 5.797292515525863e-13
+        }
+      }
+    }
+  },
+  "defect_c_duality_pywarpx": {
+    "pec_compat_pec_c0": {
+      "label": "pec_compat_pec_c0",
+      "bc": "pec",
+      "clean": 0,
+      "ext0": {
+        "int_div": 0.5521776172188279,
+        "bnd_div": 0.5521776172188279,
+        "wall_Bn": 1.178036455717691e-16,
+        "wall_Bt": 0.4809698831278323,
+        "max_Bz": 0.0
+      },
+      "fp0": {
+        "int_div": 0.5521776172188279,
+        "bnd_div": 0.5521776172188281,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.4809698831278323,
+        "max_Bz": 0.0
+      },
+      "fpN": {
+        "int_div": 0.5521776172188281,
+        "bnd_div": 0.5521776172188283,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.4809698831279038,
+        "max_Bz": 0.910946647206961
+      },
+      "nsteps": 32,
+      "wall_s": 0.242058438998356
+    },
+    "pec_compat_pec_c1": {
+      "label": "pec_compat_pec_c1",
+      "bc": "pec",
+      "clean": 1,
+      "ext0": {
+        "int_div": 8.711887304076854e-13,
+        "bnd_div": 6.087165921921443e-13,
+        "wall_Bn": 0.6516297925646526,
+        "wall_Bt": 0.4306459019935392,
+        "max_Bz": 0.6516297925646526
+      },
+      "fp0": {
+        "int_div": 8.711887304076854e-13,
+        "bnd_div": 0.6516297925645707,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.4306459019935392,
+        "max_Bz": 0.4324065250749601
+      },
+      "fpN": {
+        "int_div": 8.714221723703953e-13,
+        "bnd_div": 0.6516297925645707,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.4306459019936105,
+        "max_Bz": 0.8606226660726676
+      },
+      "nsteps": 32,
+      "wall_s": 0.12774681799783139
+    },
+    "pec_compat_pmc_c1": {
+      "label": "pec_compat_pmc_c1",
+      "bc": "pmc",
+      "clean": 1,
+      "ext0": {
+        "int_div": 2.1411046703369467e-12,
+        "bnd_div": 8.883800635186837e-13,
+        "wall_Bn": 1.178036455717691e-16,
+        "wall_Bt": 4.151609351622014e-13,
+        "max_Bz": 0.4809698831280456
+      },
+      "fp0": {
+        "int_div": 2.1411046703369467e-12,
+        "bnd_div": 8.883800635186837e-13,
+        "wall_Bn": 1.178036455717691e-16,
+        "wall_Bt": 4.151609351622014e-13,
+        "max_Bz": 0.4809698831280456
+      },
+      "fpN": {
+        "int_div": 2.1412505715636404e-12,
+        "bnd_div": 8.884347764786938e-13,
+        "wall_Bn": 0.3329007738705005,
+        "wall_Bt": 2.70918603886916e-13,
+        "max_Bz": 0.5133074689816223
+      },
+      "nsteps": 32,
+      "wall_s": 0.12377597400336526
+    },
+    "pmc_compat_pmc_c0": {
+      "label": "pmc_compat_pmc_c0",
+      "bc": "pmc",
+      "clean": 0,
+      "ext0": {
+        "int_div": 0.5521776172188281,
+        "bnd_div": 0.1098349570550559,
+        "wall_Bn": 0.9619397662557776,
+        "wall_Bt": 0.09567085809127474,
+        "max_Bz": 0.0
+      },
+      "fp0": {
+        "int_div": 0.5521776172188281,
+        "bnd_div": 0.1098349570550559,
+        "wall_Bn": 0.9619397662557776,
+        "wall_Bt": 0.09567085809127474,
+        "max_Bz": 0.0
+      },
+      "fpN": {
+        "int_div": 0.5521776172188284,
+        "bnd_div": 0.1098349570550569,
+        "wall_Bn": 0.9109466472069615,
+        "wall_Bt": 0.09567085809128884,
+        "max_Bz": 0.9109466472069615
+      },
+      "nsteps": 32,
+      "wall_s": 0.12171462600235827
+    },
+    "pmc_compat_pmc_c1": {
+      "label": "pmc_compat_pmc_c1",
+      "bc": "pmc",
+      "clean": 1,
+      "ext0": {
+        "int_div": 3.346557279706442e-13,
+        "bnd_div": 1.2734259065828647e-13,
+        "wall_Bn": 0.9619397662557776,
+        "wall_Bt": 0.5346000388700334,
+        "max_Bz": 0.7170107770558256
+      },
+      "fp0": {
+        "int_div": 3.346557279706442e-13,
+        "bnd_div": 1.2734259065828647e-13,
+        "wall_Bn": 0.9619397662557776,
+        "wall_Bt": 0.5346000388700334,
+        "max_Bz": 0.7170107770558256
+      },
+      "fpN": {
+        "int_div": 3.349725420628934e-13,
+        "bnd_div": 1.2737437628267333e-13,
+        "wall_Bn": 0.6662296673594423,
+        "wall_Bt": 0.1550879119534068,
+        "max_Bz": 1.08878876856218
+      },
+      "nsteps": 32,
+      "wall_s": 0.12413824200484669
+    },
+    "pmc_compat_pec_c1": {
+      "label": "pmc_compat_pec_c1",
+      "bc": "pec",
+      "clean": 1,
+      "ext0": {
+        "int_div": 1.4059875925503099e-13,
+        "bnd_div": 1.4471421599941336e-13,
+        "wall_Bn": 0.48317118490488914,
+        "wall_Bt": 0.001439059310561793,
+        "max_Bz": 0.48317118490488914
+      },
+      "fp0": {
+        "int_div": 1.4059875925503099e-13,
+        "bnd_div": 0.483171184904899,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.001439059310561793,
+        "max_Bz": 0.4806023388297013
+      },
+      "fpN": {
+        "int_div": 1.407905151529713e-13,
+        "bnd_div": 0.4831711849048989,
+        "wall_Bn": 0.0,
+        "wall_Bt": 0.3571221075387411,
+        "max_Bz": 0.3682142261361372
+      },
+      "nsteps": 32,
+      "wall_s": 0.12414644799719099
+    }
+  },
+  "plasma_3d_2607_2611": {
+    "26.07": {
+      "point_pml_c0": {
+        "bc": "pml",
+        "method": "point",
+        "clean": 0,
+        "wall_s": 1.2922849649985437,
+        "U0": 601.3794240655161,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09759579971497,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 7.112674577919012e-05,
+        "p2_max_Bz_Br": 8.42701265754318e-05,
+        "t0_h_divB_max_Br": 0.0003411579277795011,
+        "tN_h_divB_max_Br": 0.0003411579277796922
+      },
+      "point_pml_c1_abort": {
+        "bc": "pml",
+        "method": "point",
+        "clean": 1,
+        "aborted": true,
+        "returncode": 1,
+        "wall_s": 0.14507986399985384,
+        "mentions_cleaner": true
+      },
+      "curlA_pml_c0": {
+        "bc": "pml",
+        "method": "curl_A",
+        "clean": 0,
+        "wall_s": 1.2803252900048392,
+        "U0": 596.7055222176547,
+        "K0": 6.861347441615882,
+        "max_dK": 95.35728295851341,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.1470206877961372e-06,
+        "p2_max_Bz_Br": 1.786535654485287e-07,
+        "t0_h_divB_max_Br": 8.001535380801784e-16,
+        "tN_h_divB_max_Br": 1.2803778120137457e-15
+      },
+      "mlmg_periodic_c1": {
+        "bc": "periodic",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 0.3566847379988758,
+        "U0": 601.3787384617972,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806569624591,
+        "t0_max_Bz_Br": 0.00012968182906298792,
+        "p1_max_Bz_Br": 4.3280920049068153e-05,
+        "p2_max_Bz_Br": 5.537838035077897e-05,
+        "t0_h_divB_max_Br": 1.0876650322850438e-16,
+        "tN_h_divB_max_Br": 8.396930104682786e-16
+      },
+      "mlmg_pec_c1": {
+        "bc": "pec",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 1.0864618799969321,
+        "U0": 601.3787384324418,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806569621432,
+        "t0_max_Bz_Br": 0.00012968194061371212,
+        "p1_max_Bz_Br": 4.3280118191968235e-05,
+        "p2_max_Bz_Br": 5.537735714804791e-05,
+        "t0_h_divB_max_Br": 5.664534892700615e-06,
+        "tN_h_divB_max_Br": 5.664534892700619e-06
+      },
+      "mlmg_pmc_c1": {
+        "bc": "pmc",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 1.1112444440004765,
+        "U0": 601.3787392345897,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806571161783,
+        "t0_max_Bz_Br": 0.00012968626386670467,
+        "p1_max_Bz_Br": 4.3249834224928e-05,
+        "p2_max_Bz_Br": 5.5313759434226304e-05,
+        "t0_h_divB_max_Br": 2.9659394319984585e-05,
+        "tN_h_divB_max_Br": 2.9659394319984598e-05
+      },
+      "fourier_readfile_pml_c0": {
+        "bc": "pml",
+        "method": "read_from_file",
+        "clean": 0,
+        "wall_s": 1.380824109997775,
+        "U0": 601.3786526198804,
+        "K0": 6.861347441615882,
+        "max_dK": 96.0980443336201,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.146388906222681e-06,
+        "p2_max_Bz_Br": 1.7726546185788685e-07,
+        "t0_h_divB_max_Br": 5.30408230181837e-16,
+        "tN_h_divB_max_Br": 1.0449678624604815e-15
+      },
+      "fourier_readfile_sm_c0": {
+        "bc": "absorbing_silver_mueller",
+        "method": "read_from_file",
+        "clean": 0,
+        "wall_s": 0.3589852279983461,
+        "U0": 601.3786526198804,
+        "K0": 6.861347441615882,
+        "max_dK": 96.0980443336201,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.1463877025846884e-06,
+        "p2_max_Bz_Br": 1.7704587624829308e-07,
+        "t0_h_divB_max_Br": 5.30408230181837e-16,
+        "tN_h_divB_max_Br": 1.0449678624604815e-15
+      }
+    },
+    "26.11": {
+      "point_pml_c0": {
+        "bc": "pml",
+        "method": "point",
+        "clean": 0,
+        "wall_s": 1.5122008420003112,
+        "U0": 601.3794240655118,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09759579971497,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 7.112674577918894e-05,
+        "p2_max_Bz_Br": 8.427012657543766e-05,
+        "t0_h_divB_max_Br": 0.00034115792777920315,
+        "tN_h_divB_max_Br": 0.0003411579277795054
+      },
+      "point_pml_c1_abort": {
+        "bc": "pml",
+        "method": "point",
+        "clean": 1,
+        "aborted": true,
+        "returncode": 1,
+        "wall_s": 0.2186366169989924,
+        "mentions_cleaner": true
+      },
+      "curlA_pml_c0": {
+        "bc": "pml",
+        "method": "curl_A",
+        "clean": 0,
+        "wall_s": 1.546338628999365,
+        "U0": 596.705522217659,
+        "K0": 6.861347441615882,
+        "max_dK": 95.35728295851341,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.1470206877864396e-06,
+        "p2_max_Bz_Br": 1.7865356545818777e-07,
+        "t0_h_divB_max_Br": 1.6014620208634978e-15,
+        "tN_h_divB_max_Br": 1.783613983062532e-15
+      },
+      "mlmg_periodic_c1": {
+        "bc": "periodic",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 0.37579963699681684,
+        "U0": 601.3787384618015,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806569624591,
+        "t0_max_Bz_Br": 0.00012968182906298616,
+        "p1_max_Bz_Br": 4.328092004906944e-05,
+        "p2_max_Bz_Br": 5.5378380350783954e-05,
+        "t0_h_divB_max_Br": 1.0959499869900222e-16,
+        "tN_h_divB_max_Br": 8.621099723847839e-16
+      },
+      "mlmg_pec_c1": {
+        "bc": "pec",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 2.090780640995945,
+        "U0": 601.3787384324418,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806569621432,
+        "t0_max_Bz_Br": 0.00012968194061371092,
+        "p1_max_Bz_Br": 4.328011819196494e-05,
+        "p2_max_Bz_Br": 5.537735714804451e-05,
+        "t0_h_divB_max_Br": 5.664534892700122e-06,
+        "tN_h_divB_max_Br": 5.6645348927001385e-06
+      },
+      "mlmg_pmc_c1": {
+        "bc": "pmc",
+        "method": "point",
+        "clean": 1,
+        "wall_s": 2.123576972000592,
+        "U0": 601.3787392345897,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09806571161828,
+        "t0_max_Bz_Br": 0.0001296862638667035,
+        "p1_max_Bz_Br": 4.324983422492272e-05,
+        "p2_max_Bz_Br": 5.531375943423059e-05,
+        "t0_h_divB_max_Br": 2.9659394319977747e-05,
+        "tN_h_divB_max_Br": 2.9659394319977747e-05
+      },
+      "fourier_readfile_pml_c0": {
+        "bc": "pml",
+        "method": "read_from_file",
+        "clean": 0,
+        "wall_s": 1.9395778569960385,
+        "U0": 601.3786526198804,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09804433362054,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.1463889062194427e-06,
+        "p2_max_Bz_Br": 1.77265461854981e-07,
+        "t0_h_divB_max_Br": 1.0228375650141481e-15,
+        "tN_h_divB_max_Br": 1.454193491245325e-15
+      },
+      "fourier_readfile_sm_c0": {
+        "bc": "absorbing_silver_mueller",
+        "method": "read_from_file",
+        "clean": 0,
+        "wall_s": 0.4341472189989872,
+        "U0": 601.3786526198804,
+        "K0": 6.861347441615882,
+        "max_dK": 96.09804433362054,
+        "t0_max_Bz_Br": 0.0,
+        "p1_max_Bz_Br": 1.1463877025814326e-06,
+        "p2_max_Bz_Br": 1.770458762528193e-07,
+        "t0_h_divB_max_Br": 1.0228375650141481e-15,
+        "tN_h_divB_max_Br": 1.454193491245325e-15
+      }
+    }
+  }
+}

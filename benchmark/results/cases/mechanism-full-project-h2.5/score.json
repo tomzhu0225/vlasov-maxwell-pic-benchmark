@@ -1,0 +1,66 @@
+{
+  "magnetic": {
+    "positive": {
+      "wrong_sign": 0,
+      "max_relative": 0.0022221582427463028,
+      "worst_ct_mm": 48,
+      "terminal_T": 9.995412778779338e-05,
+      "terminal_max_relative": 0.0022221582427463028,
+      "terminal_reference_T": [
+        0.00010007993377475674,
+        0.00010017673634820096
+      ]
+    },
+    "reflected": {
+      "wrong_sign": 0,
+      "max_relative": 0.0016181421106970736,
+      "worst_ct_mm": 48,
+      "terminal_T": -3.176686049979954e-05,
+      "terminal_max_relative": 0.0016181421106970736,
+      "terminal_reference_T": [
+        -3.181834710714639e-05,
+        -3.178874827822126e-05
+      ]
+    }
+  },
+  "initial_J": 0.05796064975276943,
+  "terminal_J": 0.056186741670599935,
+  "decline_J": 0.001773908082169495,
+  "initial_reference_J": [
+    0.057959524553870045,
+    0.057962020337121146
+  ],
+  "decline_reference_J": [
+    0.0018164562717701942,
+    0.0018182672045857285
+  ],
+  "initial_max_error_uJ": 1.3705843517140572,
+  "decline_max_error_uJ": 44.359122416233426,
+  "sampled_H_max_relative": 0.0010389420077410924,
+  "sampled_H_worst_ct_mm": 16,
+  "screens": {
+    "magnetic_trajectory": true,
+    "initial": true,
+    "decline": false,
+    "whole_energy": true
+  },
+  "four_reading_eligible": false,
+  "inverse": {
+    "accepted_strips": 128,
+    "normalized_outer_intervals": [
+      [
+        0.9693027746498086,
+        1.0
+      ],
+      [
+        0.9861491457559168,
+        0.9898727138061076
+      ],
+      [
+        0.4302580705493259,
+        0.4590980762103533
+      ]
+    ],
+    "covered": false
+  }
+}

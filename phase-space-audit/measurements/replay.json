@@ -1,0 +1,20 @@
+{
+  "kind": "Repeat executions on the same host and binary in fresh directories, using the same two pairs of decks and loading scripts. Wall time was not compared.",
+  "binary_sha256": "6e7fab7f3e9f1dc8fd649e6130c4f1f20c6019616f20d4134e047eb4288ebf66",
+  "longitudinal_runs": 16,
+  "longitudinal_arrays_compared": 48,
+  "longitudinal_arrays_exactly_equal": 48,
+  "cloud_runs": 8,
+  "cloud_occupancy_records_compared": 120,
+  "cloud_occupancy_records_exactly_equal": 120,
+  "max_3d_scalar_abs_diff": 4.440892098500626e-16,
+  "synchronized_raw_replay": "All 120 score rows matched; the reference includes direction, magnitude and flag.",
+  "first_run_receipts": {
+    "native.json": "f204a255de64587b6831210a26756da331ff8f590e28803404cc00b52d3796a8",
+    "clouds.json": "32a5137fedeb6c820fefcf24e60b4db015a86015474a551813bf53fa7b4a21c9"
+  },
+  "repeat_run_receipts": {
+    "native.json": "ce4e66f73f163255a1c54b6ff9fd8f7f8fc95950ec074669d58f7b6a25029aa1",
+    "clouds.json": "cf630f5bb7c15611606ef5a1d4eeb7f53ce70a6d8857dcd10aa2cfe4086a4c61"
+  }
+}

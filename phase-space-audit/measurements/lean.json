@@ -1,0 +1,40 @@
+{
+  "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source_sha256": "079aff53c069d94b53f631487f2cd5f0e683d7862131a67f2e5a325c9e8c7ca1",
+  "imported_object_sha256": {
+    "Flow/WithinFlow": "34ab5b55ba036c2fb87f4ddb0dac5db50f704f4e1ace6f7dfdbb55b325c8a966",
+    "Retarded/RetardedPhaseDomain": "6d3634f55f39e706655fa5319f1519beb9977d50006a1ad3d11f30eeb44074ab"
+  },
+  "declared_axioms": {
+    "rvm_mass_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "initial_excess_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "marker_floor_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stream_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cloud_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "upstream_source_sha256": {
+    "Flow/WithinFlow": "f7c12b15f94db8498bb76f80eba60615d016c1419cafed9fd28e4c612299be88",
+    "Retarded/RetardedPhaseDomain": "a70f9363224b7eccfd8082a65677cdad417d2375a4157f60ae72eeff453bf8a2"
+  }
+}

@@ -1,20 +1,41 @@
-Reviewer software for 'Reusing formal Vlasov–Maxwell proofs to certify plasma solver outputs'
+Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" (v2.0.0)
+=======================================================================================
 
-Extract this archive to an empty directory. The verification commands below use Python 3.11 or later and run offline. The enclosed README files describe the inputs, outputs and assumptions.
+1. Figures 1--5 and Source Data workbooks
+   Requirements: Python >= 3.11, numpy, scipy, matplotlib.
+   Command:
+     python3 -B figures/reproduce_all.py
+   Outputs:
+     figures/out/trust-boundary.pdf
+     figures/out/exterior-diagnostics.pdf
+     figures/out/phase-occupancy.pdf
+     figures/out/strong-plasma-regimes.pdf
+     figures/out/theorem-oracle-ledger.pdf
+     figures/source-data/Figure-1-source-data.xlsx .. Figure-5-source-data.xlsx
 
-Reproduce the WarpX and Smilei benchmark and the energy and probe checks:
-    python3 -m zipfile -e Reproducible-benchmark.zip released-benchmark
-    cd released-benchmark/benchmark
-    python3 -B -S verify.py
-    python3 -B -S verify.py --all
+2. Offline numerical and provenance verifiers
+   - Primary exterior continuum predictor (standard library only):
+       python3 -B -S benchmark/reference/predict.py --number 200000000000 --tesla 0.05 --hot-fraction 0.4 --light-mm 48
+   - WarpX 12-run baseline energy thresholds (12/12 < 0.5%, 9/12 < 0.1%):
+       python3 -B campaigns/divcleaner/check_warpx_energy_thresholds.py
+   - Continuum 1D1V Eulerian Superbee vs MC audit (omit --fast to include 256x640, ~105 s):
+       python3 -B campaigns/eulerian/run_eulerian_4mesh.py --check --fast
+   - Pulse-free 3D pair plasma verifier (Lean theorem check, rational causal window,
+     6-face flux, Richardson convergence, L=80 truncation >3%, 6D occupancy):
+       python3 -B campaigns/nonlinear-3d/pilot4_verify.py
+   - Standalone phase-space occupancy replay:
+       python3 -B phase-space-audit/verify.py
 
-The original Research-artifact.zip is enclosed byte-for-byte in the portable release under the filename Conservation-reference.zip. Its SHA-256 is f692b5a91462df050a8f20a4c3113b796fdb7d6d1342bf7c833e94be56a46bab. See released-benchmark/benchmark/README.txt for reference intervals, the field and energy predictor, native reproducibility and solver build instructions.
+3. Lean 4.34.1 formal proofs (zero sorry, standard axioms only)
+   Standard Lake build (downloads prebuilt Mathlib cache pinned by lake-manifest.json):
+     cd lean
+     lake exe cache get
+     lake build
+   Offline build against local prebuilt Mathlib and OAI trees:
+     cd lean
+     python3 build_all.py --lean /path/to/lean --mathlib /path/to/mathlib --oai-build /path/to/oai/build
 
-From the root of the outer archive, check the reduced-model proof inputs and replay the two-profile design:
-    python3 -B -S generalized-optimality/verify.py
-    python3 -B -S observable-compression/replay_selection.py evidence/Generalized-optimality-source.zip
-
-Audit the independent full-state WarpX timing from archived process output:
-    python3 -B -S full-state-midpoint/audit_timings.py evidence/WarpX-midpoint-study.zip
-
-The raw equal-timestep control is in evidence/WarpX-equal-step-control.zip. full-state-pilot, full-state-midpoint and full-state-equal-step contain the protocols, analysis drivers and result records for the separate full-state study. Re-running large native particle simulations requires rebuilding the relevant upstream software and a suitable compute host. Existing license notices and provenance records are included with their respective archives.
+4. Re-running native PIC solvers (optional)
+   Native Smilei v5.1 and WarpX (26.07, 26.11, and PR #7586 commit 50fbac964) binaries are
+   configured via environment variables (SMILEI_BIN, SMILEI_PY, WARPX_STOCK_3D, WARPX_PATCHED_3D,
+   WARPX_PY, ARB_PY). Pinned revisions are documented in VERSIONS.md.
