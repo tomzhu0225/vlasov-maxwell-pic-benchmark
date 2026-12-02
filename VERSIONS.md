@@ -1,4 +1,4 @@
-# Pinned Software Versions (v2.0.0)
+# Pinned Software Versions (v2.0.1)
 
 All formal proofs, outward enclosures, and production-code audits in *Reusing formal Vlasov–Maxwell proofs to audit plasma simulations* were executed against the following pinned software revisions:
 

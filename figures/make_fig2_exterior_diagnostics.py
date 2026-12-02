@@ -116,31 +116,56 @@ def panel_d(ax):
     wx = json.loads((DIV / "divcleaner_results.json").read_text())["defect_c_cli_2607_2611"]["26.11"]
     st, fx = ctrl["stock_26_11"], ctrl["patched_pr7586"]
     pc = json.loads((DIV / "pec_compat_patched_results.json").read_text())
-    groups = ["PEC, $B_n\\neq0$:\n$\\nabla\\cdot B$", "PEC, $B_n=0$:\n$\\nabla\\cdot B$",
-              "PMC:\nwall $B_t$"]
-    data = {
+    pec_data = {
         "Uncleaned": [st["pec_clean0"]["diag1000000"]["global_max_norm"],
-                      wx["3d_pec_c0"]["t0"]["global_max"],
-                      st["pmc_clean0"]["diag1000000"]["bt_wall_norm"]],
+                      wx["3d_pec_c0"]["t0"]["global_max"]],
         "WarpX cleaner": [st["pec_clean1"]["diag1000000"]["global_max_norm"],
-                          wx["3d_pec_c1"]["t0"]["global_max"],
-                          st["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
+                          wx["3d_pec_c1"]["t0"]["global_max"]],
         "With fix (PR #7586)": [fx["pec_clean1"]["diag1000000"]["global_max_norm"],
-                                pc["patched_pr7586_3d_c1_default"]["diag1000000"]["global_max"],
-                                fx["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
+                                pc["patched_pr7586_3d_c1_default"]["diag1000000"]["global_max"]],
+    }
+    pmc_bt = {
+        "Uncleaned": st["pmc_clean0"]["diag1000000"]["bt_wall_norm"],
+        "WarpX cleaner": st["pmc_clean1"]["diag1000000"]["bt_wall_norm"],
+        "With fix (PR #7586)": fx["pmc_clean1"]["diag1000000"]["bt_wall_norm"],
     }
     cols = {"Uncleaned": S.LIGHT, "WarpX cleaner": S.VERM, "With fix (PR #7586)": S.BLUE}
-    x = np.arange(len(groups)); w = 0.26
-    for i, (k, v) in enumerate(data.items()):
-        ax.bar(x + (i - 1) * w, v, w * 0.92, color=cols[k], label=k, zorder=3)
-    ax.set_yscale("log"); ax.set_ylim(1e-14, 30)
+    x_pec = np.array([0.0, 1.0])
+    x_pmc = 2.10
+    w = 0.24
+    for i, k in enumerate(("Uncleaned", "WarpX cleaner", "With fix (PR #7586)")):
+        ax.bar(x_pec + (i - 1) * w, pec_data[k], w * 0.90, color=cols[k], label=k, zorder=3)
+    ax.axvline(1.54, color=S.GREY, lw=0.6, ls=(0, (2.5, 2)), zorder=1)
+    ax.set_yscale("log"); ax.set_ylim(1e-14, 25)
     ax.set_yticks([1e-14, 1e-10, 1e-6, 1e-2])
-    ax.set_xticks(x, labels=groups)
+    ax.set_xlim(-0.48, 2.74)
+    ax.set_xticks([0.0, 1.0, x_pmc],
+                  labels=["PEC, $B_n\\neq0$:\n$\\nabla\\cdot B$",
+                          "PEC, $B_n=0$:\n$\\nabla\\cdot B$",
+                          "PMC:\nnear-wall $|B_t|$"])
     ax.tick_params(axis="x", length=0)
-    ax.set_ylabel("Normalized residual")
-    ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.43, 1.15), columnspacing=0.65,
-              handlelength=0.95, handletextpad=0.35)
+    ax.set_ylabel(r"Normalized $|\nabla\cdot B|$")
+    ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.56, 1.17), columnspacing=0.55,
+              handlelength=0.85, handletextpad=0.28)
     S.axes(ax)
+
+    ax_r = ax.twinx()
+    for i, k in enumerate(("Uncleaned", "WarpX cleaner", "With fix (PR #7586)")):
+        ax_r.bar(x_pmc + (i - 1) * w, pmc_bt[k], w * 0.90, color=cols[k], zorder=3)
+    exact_bt = 0.5 * (np.cos(np.pi / 16.0) ** 2) * np.sin(np.pi / 16.0)
+    ax_r.plot([1.68, 2.66], [exact_bt, exact_bt], color=S.INK, lw=0.8, ls=(0, (2.5, 1.5)), zorder=5)
+    ax_r.text(2.47, exact_bt + 0.025, "Exact\n($h/2$)", fontsize=S.FS_S - 0.6,
+              color=S.INK, ha="center", va="bottom", linespacing=1.05, zorder=6)
+    ax_r.text(2.14, 0.70, r"$\nabla\!\cdot\!B=1.5\times10^{-13}$", fontsize=S.FS_S - 0.8,
+              color=S.BLUE, ha="center", va="top", zorder=6)
+    ax_r.set_ylim(0.0, 0.72)
+    ax_r.set_yticks([0.0, 0.2, 0.4, 0.6])
+    ax_r.set_ylabel(r"Near-wall $|B_t|/B_{\rm ref}$")
+    ax_r.spines["top"].set_visible(False)
+    ax_r.spines["left"].set_visible(False)
+    ax_r.spines["right"].set_linewidth(0.6)
+    ax_r.spines["right"].set_color(S.INK)
+    ax_r.tick_params(axis="y", direction="out", length=2.8, width=0.6, color=S.INK)
 
 
 def main():
@@ -149,7 +174,7 @@ def main():
     ax_a = fig.add_axes([0.005, 0.535, 0.47, 0.445])
     ax_b = fig.add_axes([0.605, 0.59, 0.38, 0.365])
     ax_c = fig.add_axes([0.095, 0.095, 0.38, 0.36])
-    ax_d = fig.add_axes([0.605, 0.12, 0.38, 0.325])
+    ax_d = fig.add_axes([0.595, 0.12, 0.325, 0.315])
     panel_a(ax_a); panel_b(ax_b); panel_c(ax_c); panel_d(ax_d)
     for x, y, s in ((0.005, 0.99, "a"), (0.515, 0.99, "b"), (0.005, 0.485, "c"),
                     (0.515, 0.485, "d")):

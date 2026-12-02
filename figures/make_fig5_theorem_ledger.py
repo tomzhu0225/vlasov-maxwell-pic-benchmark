@@ -18,7 +18,7 @@ import figstyle as S  # noqa: E402
 ROOT = S.ROOT
 MONO = "DejaVu Sans Mono"
 FS_CODE = 7.6
-AUDIT_LINES, OUR_PROOF, UPSTREAM = 55, 2654, 22572   # Supplementary Note 1
+AUDIT_LINES, OUR_PROOF, UPSTREAM = 57, 2654, 17473   # Supplementary Note 1 (imported module cone)
 
 ROWS = [
     dict(title="Exterior fields",
@@ -111,7 +111,7 @@ def panel_a(ax, width, height):
 
 def panel_b(ax):
     labels = ["Statements and definitions\na reader must check",
-              "Proofs checked by\nthe Lean kernel"]
+              "Imported Lean proof\nmodules checked by kernel"]
     vals = [AUDIT_LINES, OUR_PROOF + UPSTREAM]
     ax.barh([1, 0], vals, height=0.55, color=[S.BLUE, S.LIGHT], zorder=3)
     ax.set_xscale("log"); ax.set_xlim(10, 1.5e5)

@@ -177,9 +177,12 @@ def main():
         ["3D PEC Bn=0 uncleaned (WarpX 26.07/26.11)", "h*max|divB|/B_ref", wx11["3d_pec_c0"]["t0"]["global_max"]],
         ["3D PEC Bn=0 stock clean=1 (+18%, 26.07/26.11)", "h*max|divB|/B_ref", wx11["3d_pec_c1"]["t0"]["global_max"]],
         ["3D PEC Bn=0 PR #7586 clean=1", "h*max|divB|/B_ref", pc["patched_pr7586_3d_c1_default"]["diag1000000"]["global_max"]],
-        ["3D PMC uncleaned (WarpX 26.07)", "wall |Bt|/B_ref", wp["stock_26_11"]["pmc_clean0"]["diag1000000"]["bt_wall_norm"]],
-        ["3D PMC stock clean=1 (WarpX 26.07)", "wall |Bt|/B_ref", wp["stock_26_11"]["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
-        ["3D PMC PR #7586 clean=1", "wall |Bt|/B_ref", wp["patched_pr7586"]["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
+        ["3D PMC uncleaned (WarpX 26.07)", "near-wall |Bt|/B_ref (h/2)", wp["stock_26_11"]["pmc_clean0"]["diag1000000"]["bt_wall_norm"]],
+        ["3D PMC stock clean=1 (WarpX 26.07)", "near-wall |Bt|/B_ref (h/2)", wp["stock_26_11"]["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
+        ["3D PMC PR #7586 clean=1", "near-wall |Bt|/B_ref (h/2)", wp["patched_pr7586"]["pmc_clean1"]["diag1000000"]["bt_wall_norm"]],
+        ["3D PMC uncleaned (WarpX 26.07)", "h*max|divB|/B_ref", wp["stock_26_11"]["pmc_clean0"]["diag1000000"]["global_max_norm"]],
+        ["3D PMC stock clean=1 (WarpX 26.07)", "h*max|divB|/B_ref", wp["stock_26_11"]["pmc_clean1"]["diag1000000"]["global_max_norm"]],
+        ["3D PMC PR #7586 clean=1", "h*max|divB|/B_ref", wp["patched_pr7586"]["pmc_clean1"]["diag1000000"]["global_max_norm"]],
     ]
     write_xlsx(out_dir / "Figure-2-source-data.xlsx", [
         ("2b WarpX trace", sheet_xml("Figure 2b. WarpX opposite-probe Bz trace", "80 mm vs 160 mm domain against continuum enclosure.", "reference-warpx.csv & joint-inverse-01/reference.json",
@@ -238,10 +241,12 @@ def main():
         ["Phase-volume cap", "PhaseOccupancy.rvm_mass_cap & PhaseOccupancyExt.marker_floor_from_antitone_density (+ 14 extensions)", "Figs. 3 and 4", "Collisionless, smooth C1 phase flow", "Applies", "Applies", "Applies", "Does not apply"],
     ]
     rows_5b = [
-        ["Statements and definitions a reader must check", 55, "5 full theorem signatures + 6 supporting definitions (Supplementary Note 1)"],
+        ["Statements and definitions a reader must check", 57, "5 full theorem signatures + 6 supporting definitions, verbatim non-blank .lean lines (Supplementary Note 1)"],
         ["Downstream oracle and Certified* dependency proofs", 2654, "13 downstream Lean 4 modules built for this study"],
-        ["Upstream OpenAI Vlasov-Maxwell library (excluding Mathlib)", 22572, "54 Apache-2.0 upstream modules under OAI/Analysis/VlasovMaxwell"],
-        ["Total proof lines checked by Lean 4 kernel (excluding Mathlib)", 25226, "2,654 downstream + 22,572 upstream"],
+        ["Imported upstream OpenAI Vlasov-Maxwell modules (excluding Mathlib)", 17473, "41 transitively imported modules under OAI/Analysis/VlasovMaxwell (excluding 13 unimported bundled files totaling 5,099 lines)"],
+        ["Total imported proof lines checked by Lean 4 kernel (excluding Mathlib)", 20127, "2,654 downstream + 17,473 imported upstream (module-level transitive import closure)"],
+        ["Proof-term constant cone: full 13-module oracle suite", 14168, "13 downstream modules (2,654 lines) + 25 referenced upstream OAI modules (11,514 lines)"],
+        ["Proof-term constant cone: five Fig. 5a theorems only", 10539, "7 downstream modules (1,750 lines) + 18 referenced upstream OAI modules (8,789 lines)"],
     ]
     write_xlsx(out_dir / "Figure-5-source-data.xlsx", [
         ("5a Theorem ledger", sheet_xml("Figure 5a. What the proofs guarantee, assumptions, and applicability scope", "Matches main Fig. 5a (full verbatim Lean 4 text in Supplementary Note 1).", "lean/", ["Oracle", "Lean 4 theorems", "Figures", "Assumes", "Open box", "Periodic box", "Collisionless", "Collisions / QED"], rows_5a)),
