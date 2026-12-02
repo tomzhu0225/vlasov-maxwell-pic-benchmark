@@ -18,13 +18,10 @@ import tempfile
 import threading
 import time
 
-import h5py
 import numpy as np
-import yt
-yt.set_log_level(50)
 
 WAVE2_DIR = Path(__file__).resolve().parent
-REPO_ROOT = WAVE2_DIR.parents[2]
+REPO_ROOT = WAVE2_DIR.parents[1]
 HERE = Path(__file__).resolve().parent
 SMILEI_BIN = Path(os.environ.get("SMILEI_BIN", "smilei"))
 SMILEI_PY = os.environ.get("SMILEI_PY", "")
@@ -127,11 +124,11 @@ def verify_lean_receipts():
     ext = json.loads((REPO_ROOT / "benchmark/results/reproduction/proof/extensions.json").read_text())
     occ = json.loads((REPO_ROOT / "phase-space-audit/measurements/lean.json").read_text())
     specs = [
-        ("benchmark/lean/LocalizedWindow.lean", "LocalizedWindow", "PlasmaBench.Window.",
+        ("lean/LocalizedWindow.lean", "LocalizedWindow", "PlasmaBench.Window.",
          ["localized_cone_energy", "cone_agreement", "protected_probe"], ext),
-        ("benchmark/lean/SignedExterior.lean", "SignedExterior", "PlasmaBench.Signed.",
+        ("lean/SignedExterior.lean", "SignedExterior", "PlasmaBench.Signed.",
          ["zero_outside", "signed_current_zero", "exterior_comparison"], ext),
-        ("benchmark/lean/YeeAxial.lean", "YeeAxial", "PlasmaBench.Yee.",
+        ("lean/YeeAxial.lean", "YeeAxial", "PlasmaBench.Yee.",
          ["div_curl", "curl_curl_z", "compatible_step", "compatible_all_steps", "zero_axial_all_steps"], ext),
         ("phase-space-audit/PhaseOccupancy.lean", "PhaseOccupancy", "",
          ["rvm_excess_conserved", "mass_cap", "rvm_mass_cap", "marker_floor_sharp", "initial_excess_slack"], occ),
@@ -160,6 +157,7 @@ def verify_lean_receipts():
 
 def audit_1_smilei_tst1d_17(arb_caps, threads=12):
     """Official Smilei v5.1 tst1d_17_thermal_plasma_particle_merging.py + unmerged control."""
+    import h5py
     deck_src = SMILEI_BENCH / "tst1d_17_thermal_plasma_particle_merging.py"
     mj_spec = arb_caps["mj_100_511_4d"]
     Te = 100.0 / 511.0
@@ -274,6 +272,8 @@ for sp in ["electron_unmerged", "electron_cartesian", "electron_spherical_lin", 
 
 def audit_2_warpx_resampling(arb_caps, threads=8):
     """Official WarpX 26.11 resampling benchmarks + live 1D3V EM Weibel thinning impact."""
+    import yt
+    yt.set_log_level(50)
     g_spec = arb_caps["gaussian_4d"]
     resamp_dir = WARPX_EX / "Tests" / "resampling"
     MP_C = 1.67262192369e-27 * 299792458.0
@@ -398,6 +398,7 @@ def audit_2_warpx_resampling(arb_caps, threads=8):
 
 def audit_3_smilei_3d_exterior(threads=12):
     """Official Smilei v5.1 tst3d_14 (electron sphere) and tst3d_09 (relativistic cylinder) exterior audits."""
+    import h5py
     sph_src = SMILEI_BENCH / "tst3d_14_electron_sphere_field_initialization.py"
     cyl_src = SMILEI_BENCH / "tst3d_09_relativistic_cylindrical_bunch.py"
     orig_sph = sph_src.read_text()
@@ -486,6 +487,7 @@ def audit_3_smilei_3d_exterior(threads=12):
 
 def audit_4_smilei_tst3d_12_buneman_nan(threads=12):
     """Official Smilei v5.1 tst3d_12 relativistic beam: silent Buneman BC NaN bug vs Silver-Muller fix."""
+    import h5py
     src = SMILEI_BENCH / "tst3d_12_relativistic_electron_beam_field_initialization.py"
     env = dict(os.environ, PYTHONPATH=SMILEI_PY, OMP_NUM_THREADS=str(threads),
                OPENBLAS_NUM_THREADS="1", PYTHONNOUSERSITE="1")

@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import sys
 import time
-import h5py
 import numpy as np
 from scipy import fft, special
 
@@ -146,6 +145,7 @@ def direct_all_probes(times_mm, n_s):
 
 def extract_extra_probes(run_dir, times_mm, h, dt):
     """Extract q_pm (near-wall) and r_in (interior causal-cutoff) from Fields0.h5."""
+    import h5py
     pts = {"q_pos": PROBE_NEAR_WALL[0], "q_neg": PROBE_NEAR_WALL[1], "r_in": PROBE_INTERIOR}
     out = {}
     with h5py.File(run_dir / "Fields0.h5") as f:
@@ -163,6 +163,7 @@ def extract_extra_probes(run_dir, times_mm, h, dt):
 
 def score_6d_tracking(run_dir, L, dt, npart, track_times=(0.0, 12.0, 24.0, 36.0, 48.0)):
     """Score raw & leapfrog-synchronized 6D occupancy via cloud_bounds.py + causal containment."""
+    import h5py
     center = [L, L, L, float(pc.P0[0]), float(pc.P0[1]), float(pc.P0[2])]
     axes = [float(v) for v in pc.AX] + [float(v) for v in pc.AP]
     center_arr = np.array(center); axes_arr = np.array(axes)

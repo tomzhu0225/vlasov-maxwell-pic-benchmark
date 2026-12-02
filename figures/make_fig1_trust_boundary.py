@@ -51,11 +51,11 @@ def draw_causal_3d(ax):
     a = 0.92
     for face in ([(-a, -a, -a), (a, -a, -a), (a, a, -a), (-a, a, -a)],
                  [(-a, a, -a), (a, a, -a), (a, a, a), (-a, a, a)],
-                 [(-a, -a, -a), (-a, a, -a), (-a, a, a), (-a, -a, a)]):
+                 [(a, -a, -a), (a, a, -a), (a, a, a), (a, -a, a)]):
         ax.add_patch(Polygon([iso_proj(*p) for p in face], closed=True,
                              fc=FILL, ec="none", zorder=1))
-    for p0, p1 in (((-a, a, -a), (a, a, -a)), ((-a, a, -a), (-a, -a, -a)),
-                   ((-a, a, -a), (-a, a, a))):
+    for p0, p1 in (((a, a, -a), (-a, a, -a)), ((a, a, -a), (a, -a, -a)),
+                   ((a, a, -a), (a, a, a))):
         (u0, v0), (u1, v1) = iso_proj(*p0), iso_proj(*p1)
         ax.plot([u0, u1], [v0, v1], color=LINE, lw=0.6, ls=(0, (2.5, 2)), zorder=2)
     r_hor = 0.74
@@ -64,11 +64,11 @@ def draw_causal_3d(ax):
     r_pl = 0.27
     for frac, alp in ((1.0, 0.25), (0.78, 0.45), (0.55, 0.70), (0.32, 0.95)):
         ax.add_patch(Circle((0, 0), r_pl * frac, fc=ORANGE, alpha=alp, ec="none", zorder=7))
-    for p0, p1 in (((-a, -a, -a), (a, -a, -a)), ((a, -a, -a), (a, a, -a)),
+    for p0, p1 in (((-a, -a, -a), (a, -a, -a)), ((-a, -a, -a), (-a, a, -a)),
                    ((-a, -a, a), (a, -a, a)), ((a, -a, a), (a, a, a)),
                    ((a, a, a), (-a, a, a)), ((-a, a, a), (-a, -a, a)),
                    ((-a, -a, -a), (-a, -a, a)), ((a, -a, -a), (a, -a, a)),
-                   ((a, a, -a), (a, a, a))):
+                   ((-a, a, -a), (-a, a, a))):
         (u0, v0), (u1, v1) = iso_proj(*p0), iso_proj(*p1)
         ax.plot([u0, u1], [v0, v1], color=INK, lw=0.8, zorder=9)
     for start, end in (((a, -0.05, 0.15), (a + 0.38, -0.05, 0.15)),
@@ -87,7 +87,7 @@ def draw_causal_3d(ax):
                 ha="left", va="center", arrowprops=kl, **lab)
     ax.annotate("Causal sphere,\n$R+cT<a$", xy=(-0.60, -0.43), xytext=(-1.88, -1.52),
                 ha="left", va="center", linespacing=1.1, arrowprops=kl, **lab)
-    for key, (dx, dy) in (("+", (0.17, 0.10)), ("-", (-0.17, -0.12))):
+    for key, (dx, dy) in (("+", (0.24, 0.14)), ("-", (-0.19, -0.13))):
         pu, pv = probes[key]
         ax.text(pu + dx, pv + dy, f"$p_{key}$", ha="center", va="center",
                 bbox=WHITE_BOX, **lab)

@@ -6,7 +6,6 @@ import subprocess
 import sys
 import threading
 import time
-import h5py
 import numpy as np
 from scipy import fft, special, stats
 
@@ -251,6 +250,7 @@ def reduce_smilei_run(run_dir):
     n_times = int(round(cT / diag_dt)) + 1
     nbox = round(160.0 / h)
     rows = []
+    import h5py
     with h5py.File(run_dir / "Fields0.h5") as fields:
         for j in range(n_times):
             ct = j * diag_dt

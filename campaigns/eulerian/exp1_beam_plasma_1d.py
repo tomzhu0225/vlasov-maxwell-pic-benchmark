@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import shutil
 import time
-import h5py
 import numpy as np
 from scipy.special import betainc, betaincinv
 from scipy.stats import qmc
@@ -177,6 +176,7 @@ def run_smilei_arm(work_dir: Path, label: str, ppc_beam: int, seed: int, merge_b
     fine_area = (L_BOX / 64) * ((PMAX - PMIN) / 160)
     pool_area = (L_BOX / 32) * ((PMAX - PMIN) / 80)
     fine_peaks = []; pool_peaks = []; peak_ex_arr = []
+    import h5py
     with h5py.File(d / "ParticleBinning0.h5") as hb, h5py.File(d / "Fields0.h5") as hf:
         for t_idx, t_val in enumerate(TIMES):
             step = 64 * t_idx

@@ -1,8 +1,12 @@
-Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" (v2.0.1)
+Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" (v2.0.2)
 =======================================================================================
 
-1. Figures 1--5 and Source Data workbooks
-   Requirements: Python >= 3.11, numpy, scipy, matplotlib.
+System requirements:
+   Tested on Linux (x86_64), Python >= 3.10, standard desktop CPU (no GPU required
+   for offline verification or figure reproduction).
+
+1. Figures 1--5 and Source Data workbooks (~10 s)
+   Requirements: Python >= 3.10, numpy, scipy, matplotlib.
    Command:
      python3 -B figures/reproduce_all.py
    Outputs:
@@ -13,18 +17,27 @@ Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" 
      figures/out/theorem-oracle-ledger.pdf
      figures/source-data/Figure-1-source-data.xlsx .. Figure-5-source-data.xlsx
 
-2. Offline numerical and provenance verifiers
+2. Offline numerical and provenance verifiers (< 15 s total in fast mode)
    - Primary exterior continuum predictor (standard library only):
        python3 -B -S benchmark/reference/predict.py --number 200000000000 --tesla 0.05 --hot-fraction 0.4 --light-mm 48
+     Expected output: CSV row with H_J, rank2_change_J, Bz_positive_T, Bz_reflected_T, and certified intervals.
    - WarpX 12-run baseline energy thresholds (12/12 < 0.5%, 9/12 < 0.1%):
        python3 -B campaigns/divcleaner/check_warpx_energy_thresholds.py
+     Expected output: PASS confirmation across all 12 archived runs.
    - Continuum 1D1V Eulerian Superbee vs MC audit (omit --fast to include 256x640, ~105 s):
        python3 -B campaigns/eulerian/run_eulerian_4mesh.py --check --fast
+     Expected output: Superbee excess > 0 vs MC excess = 0 matching archived JSON.
    - Pulse-free 3D pair plasma verifier (Lean theorem check, rational causal window,
      6-face flux, Richardson convergence, L=80 truncation >3%, 6D occupancy):
        python3 -B campaigns/nonlinear-3d/pilot4_verify.py
+     Expected output: All assertions pass with 0 errors.
+   - FLINT 3.3.1 Arb enclosure & receipt verifier (omit --skip-flint when python-flint
+     0.8.0 is installed; add --fast-flint for quick live enclosure replay):
+       python3 -B campaigns/nonlinear-3d/verify_flint.py --skip-flint
+     Expected output: All archived enclosure & Lean receipt checks PASS.
    - Standalone phase-space occupancy replay:
        python3 -B phase-space-audit/verify.py
+     Expected output: Replayed occupancy bounds match archived measurements.
 
 3. Lean 4.34.1 formal proofs (zero sorry, standard axioms only)
    Standard Lake build (downloads prebuilt Mathlib cache pinned by lake-manifest.json):

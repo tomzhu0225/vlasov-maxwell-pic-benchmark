@@ -2,9 +2,9 @@
   "generated_utc": "2026-11-27T16:46:12.221762+00:00",
   "total_wall_s": 264.42310833300144,
   "threads": 12,
-  "smilei_bin": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/smilei",
+  "smilei_bin": "upstream/Smilei-v5.1/smilei",
   "smilei_sha256": "6e7fab7f3e9f1dc8fd649e6130c4f1f20c6019616f20d4134e047eb4288ebf66",
-  "warpx_1d_bin": "/home/tomzhu0225/src/simjecture/artifacts/ncs-observable-budgets/20261122/warpx-source/build/cpu-1d/bin/warpx.1d",
+  "warpx_1d_bin": "upstream/WarpX-26.11/build/cpu-1d/bin/warpx.1d",
   "warpx_1d_sha256": "c3ec2b35bc7c008f3677c9de9ec3576f063e380f374abb8dc22cbbfd257f7ec0",
   "arb_caps_sha256": "68c200ae3616f78b40ecd7f98ef1ed7f260c435eb50ce86222f1850f593f650a",
   "lean_verified": {
@@ -50,7 +50,7 @@
     }
   },
   "audit_1_smilei_tst1d_17": {
-    "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/benchmarks/tst1d_17_thermal_plasma_particle_merging.py",
+    "official_deck": "upstream/Smilei-v5.1/benchmarks/tst1d_17_thermal_plasma_particle_merging.py",
     "official_deck_sha256": "f87bd0c362e0789548f99d2c3e788db70c5db28c3e72767341f98a91534e7a95",
     "wall_s": 15.416097874003754,
     "ubal_rel_max": 1.1371041252989538e-06,
@@ -450,7 +450,7 @@
     "warpx_1d_sha256": "c3ec2b35bc7c008f3677c9de9ec3576f063e380f374abb8dc22cbbfd257f7ec0",
     "official_resampling": {
       "inputs_test_1d_resample_velocity_coincidence_thinning": {
-        "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-observable-budgets/20261122/warpx-source/Examples/Tests/resampling/inputs_test_1d_resample_velocity_coincidence_thinning",
+        "official_deck": "upstream/WarpX-26.11/Examples/Tests/resampling/inputs_test_1d_resample_velocity_coincidence_thinning",
         "official_deck_sha256": "e3bdd233e3d6836591722a2efa4d19576536d47e4a491faac2fd0a71be0dfb34",
         "wall_s": 0.20302050600002985,
         "snapshots": {
@@ -507,7 +507,7 @@
         }
       },
       "inputs_test_1d_resample_velocity_coincidence_thinning_cartesian": {
-        "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-observable-budgets/20261122/warpx-source/Examples/Tests/resampling/inputs_test_1d_resample_velocity_coincidence_thinning_cartesian",
+        "official_deck": "upstream/WarpX-26.11/Examples/Tests/resampling/inputs_test_1d_resample_velocity_coincidence_thinning_cartesian",
         "official_deck_sha256": "e46554431984fa812799e6804ab513fd95678633469f4bda94827de00fad265d",
         "wall_s": 0.10400842799572274,
         "snapshots": {
@@ -618,7 +618,7 @@
   },
   "audit_3_smilei_3d_exterior": {
     "tst3d_14_sphere": {
-      "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/benchmarks/tst3d_14_electron_sphere_field_initialization.py",
+      "official_deck": "upstream/Smilei-v5.1/benchmarks/tst3d_14_electron_sphere_field_initialization.py",
       "official_deck_sha256": "8ef20b95763c31b9b00c14d68849bcc66e522b6c8aba7d17b88e56178c22fb3e",
       "official_L64_dt0.8_12steps_CFL_blowup": {
         "ncell": 128,
@@ -790,7 +790,7 @@
       }
     },
     "tst3d_09_cylinder": {
-      "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/benchmarks/tst3d_09_relativistic_cylindrical_bunch.py",
+      "official_deck": "upstream/Smilei-v5.1/benchmarks/tst3d_09_relativistic_cylindrical_bunch.py",
       "official_deck_sha256": "a5a35b7aa8066832fcc16a4ed5787cb5bfb0c7d7b9f9ba8a97ff40bb6427e39e",
       "wall_s": 35.57231909099937,
       "max_abs_Bx": 1.6263032587282567e-19,
@@ -820,7 +820,7 @@
     }
   },
   "audit_4_smilei_tst3d_12": {
-    "official_deck": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/benchmarks/tst3d_12_relativistic_electron_beam_field_initialization.py",
+    "official_deck": "upstream/Smilei-v5.1/benchmarks/tst3d_12_relativistic_electron_beam_field_initialization.py",
     "official_deck_sha256": "3926fe674071446dd70c0e973b33aee97cb089409543c7b4b0585bf75d28b51e",
     "official_buneman_5steps": {
       "rc": 0,

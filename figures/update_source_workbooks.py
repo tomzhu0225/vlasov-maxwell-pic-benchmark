@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Generate aligned journal source-data workbooks for Option A Figures 1 to 5."""
 from fractions import Fraction
-import csv, json, math, zipfile
+import csv, json, math, sys, zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "phase-space-audit"))
+from cloud_bounds import marker_floor  # noqa: E402
 BENCH = ROOT / "benchmark/results"
 REF_JSON = ROOT / "benchmark/reference/data/physical/joint-inverse-01/reference.json"
 CAMP = ROOT / "campaigns"
 
 STYLES_XML = """<?xml version="1.0" encoding="utf-8"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <numFmts count="1"><numFmt numFmtId="164" formatCode="0.000000"/></numFmts>
+  <numFmts count="2">
+    <numFmt numFmtId="164" formatCode="0.000000"/>
+    <numFmt numFmtId="165" formatCode="0.000E+00"/>
+  </numFmts>
   <fonts count="4">
     <font><sz val="10"/><color rgb="FF172F45"/><name val="Calibri"/></font>
     <font><b/><sz val="13"/><color rgb="FF172F45"/><name val="Calibri"/></font>
@@ -29,7 +34,7 @@ STYLES_XML = """<?xml version="1.0" encoding="utf-8"?>
     <border><left/><right/><top style="thin"><color rgb="FF172F45"/></top><bottom style="medium"><color rgb="FF172F45"/></bottom><diagonal/></border>
   </borders>
   <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-  <cellXfs count="7">
+  <cellXfs count="8">
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
     <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
     <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
@@ -37,6 +42,7 @@ STYLES_XML = """<?xml version="1.0" encoding="utf-8"?>
     <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/>
     <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>
     <xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>
   </cellXfs>
 </styleSheet>"""
 
@@ -83,7 +89,8 @@ def sheet_xml(title: str, note: str, source: str, headers: list[str], rows: list
             elif isinstance(val, float):
                 if not math.isfinite(val):
                     raise ValueError(f"Non-finite cell at {ref}")
-                cells.append(f'<c r="{ref}" s="5" t="n"><v>{repr(val)}</v></c>')
+                st = 7 if (val != 0.0 and abs(val) < 1e-4) else 5
+                cells.append(f'<c r="{ref}" s="{st}" t="n"><v>{repr(val)}</v></c>')
             else:
                 cells.append(f'<c r="{ref}" s="4" t="inlineStr"><is><t>{escape(str(val))}</t></is></c>')
         out.append(f'<row r="{r_idx}" ht="15" customHeight="1">' + "".join(cells) + '</row>')
@@ -142,10 +149,10 @@ def main():
 
     # Figure 1: Trust-boundary evidentiary ledger
     rows_f1 = [
-        ["Tier A", "Lean 4.34.1 kernel", "LocalizedWindow, SignedExterior, YeeAxial, PhaseOccupancy, PhaseOccupancyExt, FluxAssembly (+ 8 Certified* deps)", "Zero sorry; standard axioms only"],
-        ["Tier B", "Outward interval / exact rational", "python-flint Arb 0.8.0 (TE01 & pair), exact Fraction causal windows & 6D scoring, mpmath.iv & Arb MJ caps", "Sound outward rounding outside Lean"],
-        ["Tier C", "Executable solver readouts", "WarpX 26.07/26.11 & PR #7586, Smilei v5.1, Eulerian FV, equal-N unmerged controls (within 3%; subsample for tst1d_17)", "Deterministic replay from pinned binaries"],
-        ["Tier D", "Analytic premises & bridges", "Finite-horizon C2 continuation on [0, T], continuum-to-discrete gap, multi-D superlevel Jacobians, Arb-to-Lean gap", "Explicitly recorded modeling assumptions"],
+        ["Tier A", "Lean 4.34.1 kernel", "LocalizedWindow, SignedExterior, YeeAxial, PhaseOccupancy, PhaseOccupancyExt, FluxAssembly, FluxAssemblyData, PulseOmission (+ 8 Certified* deps; 16 modules in v2.0.2)", "Zero sorry; standard axioms only"],
+        ["Tier B", "Outward interval / exact rational", "python-flint 0.8.0 (FLINT 3.3.1 Arb; pulse-driven & pair), exact Fraction causal windows & 6D scoring, mpmath.iv & FLINT/Arb MJ caps", "Sound outward rounding outside Lean"],
+        ["Tier C", "Executable solver readouts", "Smilei v5.1, WarpX 26.07/26.11, cf55333 & PR #7586, 1D1V Eulerian FV, equal-N unmerged controls (within 3%; subsample for tst1d_17)", "Deterministic replay from pinned builds"],
+        ["Tier D", "Analytic premises & bridges", "Finite-horizon C2 continuation on [0, T], continuum-to-discrete gap, finite/periodic Yee lattice, multi-species & SI liftings, multi-D superlevel Jacobians, periodic flow reductions, Arb-to-Lean gap", "Explicitly recorded modeling assumptions"],
     ]
     write_xlsx(out_dir / "Figure-1-source-data.xlsx", [
         ("1 Trust boundary", sheet_xml("Figure 1. Two-ended workflow and four-tier evidentiary ledger",
@@ -185,11 +192,11 @@ def main():
         ["3D PMC PR #7586 clean=1", "h*max|divB|/B_ref", wp["patched_pr7586"]["pmc_clean1"]["diag1000000"]["global_max_norm"]],
     ]
     write_xlsx(out_dir / "Figure-2-source-data.xlsx", [
-        ("2b WarpX trace", sheet_xml("Figure 2b. WarpX opposite-probe Bz trace", "80 mm vs 160 mm domain against continuum enclosure.", "reference-warpx.csv & joint-inverse-01/reference.json",
+        ("2b WarpX trace", sheet_xml("Figure 2b. WarpX opposite-probe Bz trace", "80 mm vs 160 mm domain against continuum enclosure.", "benchmark/results/reference-warpx.csv & benchmark/reference/",
          ["ct (mm)", "Ref low (uT)", "Ref high (uT)", "WarpX 80 mm (uT)", "WarpX 160 mm (uT)"], rows_2b)),
         ("2c Smilei Yee err", sheet_xml("Figure 2c. Smilei coupled-plasma opposite-probe error", "Direct sampling vs 2D Fourier divergence-free projection.", "benchmark/results/cases/",
          ["Initialization", "h (mm)", "Max opposite-probe error (%)"], rows_2c)),
-        ("2d WarpX PR 7586", sheet_xml("Figure 2d. WarpX ProjectionDivCleaner PEC/PMC audit and PR #7586 fix", "Stock WarpX 26.07 (26.07 & 26.11 identical for Bn=0) vs patched commit 50fbac964.", "campaigns/divcleaner/*.json",
+        ("2d WarpX PR 7586", sheet_xml("Figure 2d. WarpX ProjectionDivCleaner PEC/PMC audit and PR #7586 fix", "Stock WarpX 26.07 (26.07 & 26.11 identical for Bn=0) vs patched commit 50fbac964.", "campaigns/divcleaner/option_a_controls.json, pec_compat_patched_results.json & divcleaner_results.json",
          ["Case", "Metric", "Normalized residual"], rows_2d)),
     ])
 
@@ -202,43 +209,69 @@ def main():
             rows_3a.append([f"eulerian_{lim}", m, 100 * r.get("eq3_excess_exact", r["eq3_excess"]), 100 * r["edrift"], r["max_f_ratio"]])
     rows_3b = [[a["tag"], a["n_end"], 100 * a["eq3"]["excess_lo"], 100 * a["floor"]["support_floor_hi"], 100 * a["ubal_norm_max"], 100 * a["bz24_err"]] for a in mj["arms"]]
     rows_3b += [[a["tag"], a["n_end"], 100 * a["eq3"]["excess_lo"], 100 * a["floor"]["support_floor_hi"], 100 * a["ubal_norm_max"], 100 * a["bz24_err"]] for a in ctrl["mj_matched_ppc3"]["arms"]]
-    rows_3c = [["WarpX_1D2V", a["tag"], a["n_end"], 100 * a["eq3"]["excess_lo"], 100 * a["energy_drift"], a["max_uy_end"]] for a in wx["arms"]]
+    rows_3c = [["WarpX_1D2V", a["tag"], a["n_end"], 100 * a["eq3"]["excess_lo"], 100 * a["floor"]["support_floor_hi"], 100 * a["energy_drift"], a["max_uy_end"]] for a in wx["arms"]]
     for spk, spv in comm["species"].items():
         s = spv["snapshots"][sorted(spv["snapshots"])[-1]]
-        rows_3c.append(["Smilei_tst1d_17", spk, s["N"], 100 * s["bins"]["32x0.25"]["excess_lower"], 100 * comm["ubal_rel_max"], 0.0])
+        rows_3c.append(["Smilei_tst1d_17", spk, s["N"], 100 * s["bins"]["32x0.25"]["excess_lower"], 100 * s["bins"]["32x0.25"]["support_only_floor"], 100 * comm["ubal_rel_max"], 0.0])
+    for eqk, eqv in comm["equal_N_unmerged_baselines"].items():
+        fl = comm["species"][eqk]["snapshots"][sorted(comm["species"][eqk]["snapshots"])[-1]]["bins"]["32x0.25"]["support_only_floor"]
+        rows_3c.append(["Smilei_tst1d_17_equalN", f"{eqk}_equalN", eqv["N"], 100 * eqv["32x0.25"]["excess_lower"], 100 * fl, 100 * comm["ubal_rel_max"], 0.0])
     rows_3d = []
     for tag, rec in [("L2_unmerged_131k", w2["part2_runs"]["L2_ep_h1p0_131k"]), ("L_eq16k_unmerged", ctrl["L_eq16k_unmerged"]), ("L7_vranic_merge", w2["part2_runs"]["L7_ep_merge_vranic"])]:
         for t in (0, 4, 8, 12, 16):
             rows_3d.append([tag, t, rec["occupancy_6d"]["marker_counts"][f"{t}.0"], 100 * rec["occupancy_6d"]["scores"]["raw"][f"ct{t}_h4"]["excess_lo"], 100 * rec["occupancy_6d"]["support_floors"][f"ct{t}_h4"]])
+    rows_3d_inset = [[h, (2 * h) ** 6, int(marker_floor(h, Fraction(1, 200)))] for h in (2, 4, 6)]
     write_xlsx(out_dir / "Figure-3-source-data.xlsx", [
-        ("3a Eulerian 1D1V", sheet_xml("Figure 3a. Eulerian 1D1V remap 3-mesh audit", "Superbee vs MC on 64x160, 128x320, and 256x640.", "eulerian_refinement_4mesh.json", ["Solver", "Mesh", "Eq.3 excess (%)", "Energy drift (%)", "max f / f0"], rows_3a)),
-        ("3b Smilei 2D2V MJ", sheet_xml("Figure 3b. Smilei 2D2V MJ Weibel merging vs equal-N", "Includes 3-seed unmerged controls matched within 3% (matched_ppc12, matched_ppc3).", "smilei_2d_mj_results.json & option_a_controls.json", ["Arm", "N_end", "Eq.3 excess (%)", "Floor (%)", "Energy bal. (%)", "Bz24 err (%)"], rows_3b)),
-        ("3c WarpX & tst1d17", sheet_xml("Figure 3c. WarpX 1D2V VCT and official Smilei tst1d_17", "WarpX uses 3-seed unmerged controls; stationary Smilei tst1d_17 control is a random subsample of the initial population.", "warpx_weibel_results.json & community_audit.json", ["Code", "Arm", "N_end", "Eq.3 excess (%)", "Energy bal. (%)", "max |uy|"], rows_3c)),
-        ("3d 6D laser merge", sheet_xml("Figure 3d. 6D laser-plasma merging trajectory (h_bin=4)", "L7 Vranic (16,304) vs unmerged L_eq16k_unmerged (16,384, within 3%) and L2 (131,072).", "wave2_results.json & option_a_controls.json", ["Run", "ct (um)", "N_markers", "6D excess (%)", "Support floor (%)"], rows_3d)),
+        ("3a Eulerian 1D1V", sheet_xml("Figure 3a. Eulerian 1D1V remap 3-mesh audit", "Superbee vs MC on 64x160, 128x320, and 256x640.", "campaigns/eulerian/eulerian_refinement_4mesh.json", ["Solver", "Mesh", "Eq.3 excess (%)", "Energy drift (%)", "max f / f0"], rows_3a)),
+        ("3b Smilei 2D2V MJ", sheet_xml("Figure 3b. Smilei 2D2V MJ Weibel merging vs equal-N", "Includes 3-seed unmerged controls matched within 3% (matched_ppc12, matched_ppc3).", "campaigns/merging/smilei_2d_mj_results.json & campaigns/divcleaner/option_a_controls.json", ["Arm", "N_end", "Eq.3 excess (%)", "Floor (%)", "Energy bal. (%)", "Bz24 err (%)"], rows_3b)),
+        ("3c WarpX & tst1d17", sheet_xml("Figure 3c. WarpX 1D2V VCT and official Smilei tst1d_17", "WarpX uses 3-seed unmerged controls; stationary Smilei tst1d_17 equal-N controls subsample the unmerged initial pool.", "campaigns/merging/warpx_weibel_results.json & community_audit.json", ["Code", "Arm", "N_end", "Eq.3 excess (%)", "Floor (%)", "Energy bal. (%)", "max |uy|"], rows_3c)),
+        ("3d 6D pulse merge", sheet_xml("Figure 3d. 6D pulse-driven merging trajectory (h_bin=4 per semi-axis)", "L7 Vranic (16,304) vs unmerged L_eq16k_unmerged (16,384, within 3%) and L2 (131,072).", "campaigns/nonlinear-3d/wave2_results.json & campaigns/divcleaner/option_a_controls.json", ["Run", "ct (um)", "N_markers", "6D excess (%)", "Support floor (%)"], rows_3d)),
+        ("3d inset N_min", sheet_xml("Figure 3d inset. 6D minimum marker count N_min for 0.5% floor", "Exact rational Machin-pi marker floor versus diagnostic bins per semi-axis.", "phase-space-audit/cloud_bounds.py", ["Bins per semi-axis (h_bin)", "6D grid cells ((2*h_bin)^6)", "N_min (0.5% floor)"], rows_3d_inset)),
     ])
 
     # Figure 4: Nonlinear 3D plasma regimes
-    rows_4ab = []
+    r_4a = w2["part2_runs"]["L1_ep_ref_h075"]
+    s_4a, e_4a = r_4a["series"], r_4a["energy"]
+    h0_4a = e_4a["H0"]
+    ref_4a = 100.0 * (h0_4a + e_4a["dH_arb_mid"]) / h0_4a
+    rows_4a = []
+    for i, ct in enumerate(s_4a["ct_um"]):
+        rows_4a.append([
+            float(ct),
+            100.0 * (s_4a["UE"][i] + s_4a["UB"][i]) / h0_4a,
+            100.0 * s_4a["K"][i] / h0_4a,
+            100.0 * s_4a["H"][i] / h0_4a,
+            ref_4a if i == len(s_4a["ct_um"]) - 1 else "N/A",
+        ])
+    rows_4b = []
     for k, r in w2["part2_runs"].items():
         en, pr, ck = r["energy"], r["probes"]["p2"], r["checks"]
         occ = r.get("occupancy_6d")
-        ex6 = 100 * occ["scores"]["raw"]["ct16_h4"]["excess_lo"] if occ else -1.0
-        rows_4ab.append([k, 100 * en["laser_abs_frac_end"], 100 * en["builtin_max_Ubal_norm"], ck["magnetic_h_div_L2_over_B_L2"], 100 * en["outward_H0_rel_err"], 100 * en["outward_H_cont_rel_err"], pr["max_abs_Bz"], ex6])
+        ex6 = 100 * occ["scores"]["raw"]["ct16_h4"]["excess_lo"] if occ else "N/A"
+        rows_4b.append([k, 100 * en["laser_abs_frac_end"], 100 * en["builtin_max_Ubal_norm"], ck["magnetic_h_div_L2_over_B_L2"], 100 * en["outward_H0_rel_err"], 100 * en["outward_H_cont_rel_err"], pr["max_abs_Bz"], ex6])
     rows_4cd = []
     for k, v in w2["part1_pilot4_flint_audit"]["rescored_runs"].items():
         raw = p4_raw["runs"][k]
         outflow = 100 * abs(raw["series"]["H_J"][-1] - raw["series"]["H_J"][0]) / raw["energy_J"]["H0"]
         rows_4cd.append([k, v["wp_pair_T"], 100 * v["K_pp_over_H0"], outflow, 100 * v["outward_max_H_cont_rel_err"], 100 * v["builtin_max_Ubal_rel"], 100 * raw["probes"]["q_wall"]["max_Bz_rel_err"]])
+    rows_4d_rich = []
+    for reg in ("strong_wp14p0", "extreme_wp19p8"):
+        rich = p4_raw["richardson"][reg]
+        rows_4d_rich.append([reg, "5 mm (coarse)", 100.0 * rich["err_coarse_rel_dH"], 100.0 * rich.get("err_coarse_rel_H0", 0.0) if "err_coarse_rel_H0" in rich else "N/A"])
+        rows_4d_rich.append([reg, "2.5 mm (fine)", 100.0 * rich["err_fine_rel_dH"], 100.0 * rich.get("err_fine_rel_H0", 0.0) if "err_fine_rel_H0" in rich else "N/A"])
+        rows_4d_rich.append([reg, "Richardson extrap.", 100.0 * rich["err_richardson_rel_dH"], 100.0 * rich["err_richardson_rel_H0"]])
     write_xlsx(out_dir / "Figure-4-source-data.xlsx", [
-        ("4ab 3D laser-plasma", sheet_xml("Figure 4a-b. Nonlinear 3D TE01 laser-plasma Arb audit and defect matrix", "Outward Arb 0.8.0 enclosures across L1-L9.", "wave2_results.json", ["Run", "Laser abs (%)", "Energy bal. (%)", "divB norm", "Arb H0 err (%)", "Arb H_cont err (%)", "p2 max|Bz|", "6D Eq.3 (%)"], rows_4ab)),
-        ("4cd Pulse-free pair", sheet_xml("Figure 4c-d. Pulse-free 3D neutral pair plasma Arb audit", "A1-D3 on [-80,80]^3 mm observation cube (probes +/-(55,50,20) mm, near-wall +/-(70,50,20) mm).", "campaigns/nonlinear-3d/wave2_results.json & pilot4_results.json", ["Run", "wp_pair*T", "K_pp/H0 (%)", "Radiative outflow (%)", "Arb H_cont (%)", "Energy bal. (%)", "q_wall Bz err (%)"], rows_4cd)),
+        ("4a Energy budget", sheet_xml("Figure 4a. 3D pulse-driven plasma energy budget (L1_ep_ref_h075)", "Field, particle, and total box energy (% of H0) versus light travel ct and exact Arb reference at ct=16 um.", "campaigns/nonlinear-3d/wave2_results.json", ["ct (um)", "Field energy (%)", "Particle energy (%)", "Total in box (%)", "Exact Arb ref (%)"], rows_4a)),
+        ("4b Defect matrix", sheet_xml("Figure 4b. Nonlinear 3D pulse-driven Arb audit and defect matrix", "Outward FLINT 3.3.1 Arb enclosures across L1-L9 (N/A = 6D occupancy not measured for that perturbation).", "campaigns/nonlinear-3d/wave2_results.json", ["Run", "Pulse abs (%)", "Energy bal. (%)", "divB norm", "Arb H0 err (%)", "Arb H_cont err (%)", "p2 max|Bz|", "6D Eq.3 (%)"], rows_4b)),
+        ("4cd Pulse-free pair", sheet_xml("Figure 4c-d. Pulse-free 3D neutral pair plasma Arb audit", "A1-D3 on [-80,80]^3 mm observation cube (probes +/-(55,50,20) mm, near-wall +/-(70,50,20) mm).", "campaigns/nonlinear-3d/wave2_results.json & pilot4_results.json", ["Run", "wp_pair*T", "K_pp/H0 (%)", "Energy outflow (%)", "Arb H_cont (%)", "Energy bal. (%)", "q_wall Bz err (%)"], rows_4cd)),
+        ("4d Richardson", sheet_xml("Figure 4d (right). Coarse-mesh energy-outflow Richardson extrapolation", "Relative error in outward energy flow dH on 5 mm, 2.5 mm, and second-order Richardson extrapolation (Fig. 4d plots strong_wp14p0).", "campaigns/nonlinear-3d/pilot4_results.json", ["Density regime", "Mesh / estimate", "Outflow error rel. dH (%)", "Outflow error rel. H0 (%)"], rows_4d_rich)),
     ])
 
     # Figure 5: Lean 4 theorem-to-oracle ledger (5a) and audited vs proof line counts (5b)
     rows_5a = [
-        ["Exterior fields", "LocalizedWindow.protected_probe (+ CertifiedFiniteWindow.support_on)", "Figs. 2 and 4", "Smooth C2 fields on [0, T]; compact plasma, R+cT < a", "Applies", "Does not apply", "Applies", "Needs modelling assumption (currents stay in R+ct)"],
-        ["Yee invariance", "YeeAxial.zero_axial_all_steps (+ Compatible)", "Figs. 2 and 4", "Unbounded Cartesian lattice; finite grids are a Tier D bridge", "Needs modelling assumption", "Needs modelling assumption", "Applies", "Applies"],
-        ["Phase-volume cap", "PhaseOccupancy.rvm_mass_cap & PhaseOccupancyExt.marker_floor_from_antitone_density (+ 14 extensions)", "Figs. 3 and 4", "Collisionless, smooth C1 phase flow", "Applies", "Applies", "Applies", "Does not apply"],
+        ["Exterior fields", "LocalizedWindow.protected_probe (+ CertifiedFiniteWindow.support_on)", "Figs. 2 and 4", "Smooth C2 fields on [0, T]; compact plasma, R+cT < a", "Applies", "Does not apply", "Applies", "Needs modeling assumption (currents stay in R+ct)"],
+        ["Yee invariance", "YeeAxial.zero_axial_all_steps (+ Compatible)", "Figs. 2 and 4", "Vacuum (J = 0) unbounded lattice; finite grids and exterior: Tier D", "Needs modeling assumption", "Needs modeling assumption", "Needs modeling assumption", "Needs modeling assumption"],
+        ["Phase-volume cap", "PhaseOccupancy.rvm_mass_cap & PhaseOccupancyExt.marker_floor_from_antitone_density (+ 14 extensions)", "Figs. 3 and 4", "Collisionless, smooth phase flow (C1 f, C2 E,B); periodic box: Tier D", "Applies", "Needs modeling assumption", "Applies", "Does not apply"],
     ]
     rows_5b = [
         ["Statements and definitions a reader must check", 57, "5 full theorem signatures + 6 supporting definitions, verbatim non-blank .lean lines (Supplementary Note 1)"],
@@ -249,7 +282,7 @@ def main():
         ["Proof-term constant cone: five Fig. 5a theorems only", 10539, "7 downstream modules (1,750 lines) + 18 referenced upstream OAI modules (8,789 lines)"],
     ]
     write_xlsx(out_dir / "Figure-5-source-data.xlsx", [
-        ("5a Theorem ledger", sheet_xml("Figure 5a. What the proofs guarantee, assumptions, and applicability scope", "Matches main Fig. 5a (full verbatim Lean 4 text in Supplementary Note 1).", "lean/", ["Oracle", "Lean 4 theorems", "Figures", "Assumes", "Open box", "Periodic box", "Collisionless", "Collisions / QED"], rows_5a)),
+        ("5a Theorem ledger", sheet_xml("Figure 5a. What the proofs guarantee, assumptions, and applicability scope", "Matches main Fig. 5a (full verbatim Lean 4 text in Supplementary Note 1).", "lean/ (16 self-contained downstream modules + 54 upstream OAI modules)", ["Oracle", "Lean 4 theorems", "Figures", "Assumes", "Open box", "Periodic box", "Collisionless", "Collisions / QED"], rows_5a)),
         ("5b Audit lines", sheet_xml("Figure 5b. Lines of Lean 4 code audited by reader vs checked by kernel", "Matches main Fig. 5b and Supplementary Note 1.", "Main text Fig. 5b & Supplementary Note 1", ["Category", "Lines of Lean code", "Scope"], rows_5b)),
     ])
     print("Wrote Figure-1..5-source-data.xlsx")

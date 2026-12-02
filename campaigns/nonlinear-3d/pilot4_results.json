@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "smilei_binary": "/home/tomzhu0225/src/simjecture/artifacts/ncs-transfer/20261110T0307Z/Smilei/smilei",
+    "smilei_binary": "upstream/Smilei-v5.1/smilei",
     "smilei_sha256": "6e7fab7f3e9f1dc8fd649e6130c4f1f20c6019616f20d4134e047eb4288ebf66",
     "deck_sha256": "4748c025ed67746feb6716939ba36faef712b8942f1f52af2092b6df4a277c35",
     "omp_threads": 4,

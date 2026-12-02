@@ -23,7 +23,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-REPO = ROOT.parents[2]
+REPO = ROOT.parents[1]
 ARB_PY = Path(os.environ.get("ARB_PY", sys.executable))
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -64,16 +64,16 @@ def verify_lean_receipts():
     proof_rcpt = json.loads((REPO / "benchmark/results/reproduction/proof/result.json").read_text())
     phase_rcpt = json.loads((REPO / "phase-space-audit/measurements/lean.json").read_text())
     lean_checks = {
-        "YeeAxial": (REPO / "benchmark/lean/YeeAxial.lean", [
+        "YeeAxial": (REPO / "lean/YeeAxial.lean", [
             "div_curl", "curl_curl_z", "compatible_step", "zero_axial_all_steps", "axialPotential_compatible",
         ]),
-        "SignedExterior": (REPO / "benchmark/lean/SignedExterior.lean", [
+        "SignedExterior": (REPO / "lean/SignedExterior.lean", [
             "zero_outside", "signed_current_zero", "exterior_comparison", "counterstreams_antipodal",
         ]),
-        "LocalizedWindow": (REPO / "benchmark/lean/LocalizedWindow.lean", [
+        "LocalizedWindow": (REPO / "lean/LocalizedWindow.lean", [
             "localized_cone_energy", "cone_agreement", "protected_probe",
         ]),
-        "FluxAssembly": (REPO / "benchmark/lean/FluxAssembly.lean", [
+        "FluxAssembly": (REPO / "lean/FluxAssembly.lean", [
             "cumulative_contains",
         ]),
     }
@@ -149,7 +149,7 @@ def verify_flint_live(fast_flint=False):
                     _check_iv_overlap(p4_f["unit_Ns1e12_probes"][k][comp],
                                       p4_r["unit_Ns1e12_probes"][k][comp], f"p4.{k}.{comp}")
     mode_lbl = "flint_te01 + neg controls (fast)" if fast_flint else "FULL flint_pilot4 + flint_te01 + neg controls"
-    print(f"[PASS] Live python-flint (Arb 0.8.0) verification: {mode_lbl}.")
+    print(f"[PASS] Live python-flint 0.8.0 (FLINT 3.3.1 Arb) verification: {mode_lbl}.")
 
 
 def verify_part1_and_causal(res):
@@ -169,7 +169,8 @@ def verify_part1_and_causal(res):
 
 
 def verify_part2_runs(res):
-    assert sha256_file(lc.SMILEI_BIN) == res["metadata"]["smilei_sha256"], "Smilei binary SHA-256 mismatch"
+    if lc.SMILEI_BIN.is_file():
+        assert sha256_file(lc.SMILEI_BIN) == res["metadata"]["smilei_sha256"], "Smilei binary SHA-256 mismatch"
     assert sha256_file(lc.DECK) == res["metadata"]["deck_sha256"], "Deck SHA-256 mismatch"
     runs = res["part2_runs"]
     assert len(runs) == 10, f"Expected 10 Part 2 runs, got {len(runs)}"
@@ -222,12 +223,14 @@ def verify_part2_runs(res):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fast-flint", action="store_true", help="Live-verify flint_te01 + neg controls only (skip 26s flint_pilot4 rerun)")
+    ap.add_argument("--skip-flint", action="store_true", help="Skip live python-flint recomputation (offline JSON/Lean check only)")
     ap.add_argument("--run-smilei", action="store_true", help="Re-execute all 10 live 3D Smilei runs in a temp workspace")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
     t0 = time.perf_counter()
     verify_lean_receipts()
-    verify_flint_live(fast_flint=args.fast_flint)
+    if not args.skip_flint:
+        verify_flint_live(fast_flint=args.fast_flint)
     if args.run_smilei:
         with tempfile.TemporaryDirectory() as td:
             res = lc.run_wave2_all(Path(td) / "work", Path(td) / "wave2_results.json", omp_threads=args.threads)

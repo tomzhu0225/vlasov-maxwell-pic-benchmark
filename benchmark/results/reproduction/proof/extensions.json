@@ -1,0 +1,158 @@
+{
+  "YeeAxial": {
+    "source_sha256": "1df5cb9ca09b808019a314cdc873cc4b3a7ce95c195c52f93b5906e72477ac15",
+    "object_sha256": "1ad72de7061f4235d2aa606fa3cb901cbc9b45a6955958a73c3aa820928b2f05",
+    "named": {
+      "PlasmaBench.Yee.div_curl": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Yee.curl_curl_z": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Yee.compatible_step": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Yee.zero_axial_all_steps": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Yee.axialPotential_compatible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "SignedExterior": {
+    "source_sha256": "6f4e1f64e41432b8ff2b37bda16abb70f12b9d6c192b85569878da2e73214160",
+    "object_sha256": "e55841080439125d861ed5644a5b2a4ca74dd144f132601c466d7bb668c0e795",
+    "named": {
+      "PlasmaBench.Signed.zero_outside": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Signed.signed_current_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Signed.exterior_comparison": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Signed.counterstreams_antipodal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "LocalizedWindow": {
+    "source_sha256": "7f9eab724d6abd580efdc61e9b3a597c669e14e3c518deaeeb801a0a29b4045b",
+    "object_sha256": "8cf8a9c43e6b301e35fa5f9660cff6584f27f3e51b83ae9bd63c8e32a62adf97",
+    "named": {
+      "PlasmaBench.Window.localized_cone_energy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Window.cone_agreement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Window.protected_probe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "TableTransfer": {
+    "source_sha256": "c1291f5ca68ad2f2939dc4c421db1181f93a21f5a1919d5a31a2016cdcff5f4c",
+    "object_sha256": "8a7d875ae6e06eca6d3a4bbe22fc074d3b78e4be070f905d3419dea359a6ec47",
+    "named": {
+      "PlasmaBench.Table.valid_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Table.interpolation_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.Table.transfer_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "TableData": {
+    "source_sha256": "5f13f54b238e0138f61ceadf597d0420f46e1daaf837169dd36f4c0e51f81864",
+    "object_sha256": "8525379455fe52abba45d4e792a0aa5de0b2747752ca2ac10cfd93b901c4cff2",
+    "named": {
+      "PlasmaBench.TableData.energy_on_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.TableData.transfer_on_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "PulseOmission": {
+    "source_sha256": "e26857db27a16187435d4c82059aa5ede7b422c955064662bfe7bee61554a897",
+    "object_sha256": "c214d8862786d0922382be98a7c023895394826fe5e01cc08d261307f31d7d85",
+    "named": {
+      "PlasmaBench.Pulse.terminal_omission": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "FluxAssembly": {
+    "source_sha256": "0037ca198dbd766d71e0e3f1f6a35c4543c05a242f7d462bcf8092dcbdfc89a5",
+    "object_sha256": "779443b4b4cb5f75a311e29bfd1b50443601bed2e9d1fb48d48f4d3e128d42a3",
+    "named": {
+      "PlasmaBench.Flux.cumulative_contains": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "FluxAssemblyData": {
+    "source_sha256": "301e78d501c41caa53f37903da1a4f6fe775079a4e6b060e330cd130b21c8c22",
+    "object_sha256": "d5b294894d5afb77b3940e01523e3650ec24d73235d5cda2243e8fcffc9eed4e",
+    "named": {
+      "PlasmaBench.FluxData.shapes_checked": [],
+      "PlasmaBench.FluxData.endpoints_checked": [],
+      "PlasmaBench.FluxData.compiled_flux_enclosures": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PlasmaBench.FluxData.terminal_knots": [],
+      "PlasmaBench.FluxData.terminal_pulse_gap_joules": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

@@ -25,7 +25,8 @@ CTRL, MERGE, UNM = S.GREY, S.VERM, S.LIGHT
 
 
 def seeds(ax, x, vals):
-    ax.scatter([x] * len(vals), vals, s=7, color=S.INK, zorder=5, linewidths=0)
+    offs = np.linspace(-0.10, 0.10, len(vals)) if len(vals) > 1 else [0.0]
+    ax.scatter([x + d for d in offs], vals, s=7, color=S.INK, zorder=5, linewidths=0)
 
 
 def floor_tick(ax, x, y, w=0.62):
@@ -86,13 +87,19 @@ def panel_c(ax, wx, comm):
     cats = ["Equal-$N$", "VCT", "Leveling", "Unmerged", "Equal-$N$", "Spherical-log",
             "Cartesian"]
     vals = [np.mean(p69), np.mean(vct), ex(wa["levthin"]),
-            100 * sp["electron_unmerged"]["snapshots"]["0000000000"]["bins"]["32x0.25"]["excess_lower"],
+            100 * last("electron_unmerged"),
             100 * eqn["electron_cartesian"]["32x0.25"]["excess_lower"],
             100 * last("electron_spherical_log"), 100 * last("electron_cartesian")]
     cols = [CTRL, MERGE, MERGE, UNM, CTRL, MERGE, MERGE]
     x = np.array([0, 1, 2, 3.6, 4.6, 5.6, 6.6])
     ax.bar(x, vals, 0.62, color=cols, zorder=3)
     seeds(ax, 0, p69); seeds(ax, 1, vct)
+    fl_cart = 100 * sp["electron_cartesian"]["snapshots"][sorted(sp["electron_cartesian"]["snapshots"])[-1]]["bins"]["32x0.25"]["support_only_floor"]
+    fl_sph = 100 * sp["electron_spherical_log"]["snapshots"][sorted(sp["electron_spherical_log"]["snapshots"])[-1]]["bins"]["32x0.25"]["support_only_floor"]
+    floor_tick(ax, 2, 100 * wa["levthin"]["floor"]["support_floor_hi"])
+    floor_tick(ax, 4.6, fl_cart)
+    floor_tick(ax, 5.6, fl_sph)
+    floor_tick(ax, 6.6, fl_cart)
     ax.set_xticks(x, labels=cats, rotation=35, ha="right", rotation_mode="anchor")
     ax.tick_params(axis="x", length=0)
     for xc, lbl in ((1.0, "WarpX thinning"), (5.1, "Smilei benchmark")):
@@ -127,7 +134,7 @@ def panel_d(ax, w2, ctrl):
     ins.set_xticks(hs); ins.set_xlim(1.5, 6.5)
     ins.set_yticks([1e2, 1e4, 1e6]); ins.set_ylim(60, 2.5e6)
     ins.tick_params(labelsize=S.FS_S - 0.5, length=2.4, pad=1.2)
-    ins.set_title("Bins per axis", fontsize=S.FS_S - 0.5, pad=2.5)
+    ins.set_title("Bins per semi-axis", fontsize=S.FS_S - 0.5, pad=2.5)
     ins.set_ylabel("$N_{\\min}$", fontsize=S.FS_S - 0.5, labelpad=1.5)
     ins.spines[["top", "right"]].set_visible(False)
 

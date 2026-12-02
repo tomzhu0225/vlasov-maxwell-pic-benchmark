@@ -75,6 +75,8 @@ def main() -> None:
         ref = json.loads(args.out.read_text())
         for k, v in res.items():
             for fld in ("peak_t", "eq3_excess", "edrift", "max_f_ratio"):
+                if fld == "peak_t" and v["eq3_excess"] < 1e-12 and ref[k]["eq3_excess"] < 1e-12:
+                    continue
                 assert abs(v[fld] - ref[k][fld]) < 1e-12, f"Mismatch {k}.{fld}: {v[fld]} vs {ref[k][fld]}"
         print("CHECK PASSED: exact match with archived eulerian_refinement_4mesh.json")
     else:

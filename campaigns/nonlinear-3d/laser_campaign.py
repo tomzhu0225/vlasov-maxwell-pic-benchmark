@@ -10,7 +10,6 @@ import subprocess
 import sys
 import threading
 import time
-import h5py
 import numpy as np
 from scipy import special, stats
 
@@ -236,6 +235,7 @@ def score_6d_laser_tracking(run_dir, L, dt, is_merged=False):
     scores = {"raw": {}, "sync": {}}
     marker_counts = {}
     support_floors = {}
+    import h5py
     with h5py.File(run_dir / "TrackParticlesDisordered_electron.h5") as tr:
         for ct in TIMES_UM:
             step = int(round(ct / dt))
@@ -297,7 +297,10 @@ def interval_worst_dist(val, iv_dict, scale=1.0):
 
 def rescore_pilot4_with_flint(flint_p4):
     """Re-score all 13 frozen Wave 1 Pilot 4 runs against rigorous outward Arb intervals."""
-    p4_data = json.loads((PILOT4_DIR / "results.json").read_text())
+    p4_path = PILOT4_DIR / "pilot4_results.json"
+    if not p4_path.is_file():
+        p4_path = PILOT4_DIR / "results.json"
+    p4_data = json.loads(p4_path.read_text())
     ME = 9.1093837139e-31; C = 299792458.0
     flux_cmp = {}
     for ct_k, arb_iv in flint_p4["unit_Ns1e12_six_face_dH_J"].items():
@@ -387,6 +390,7 @@ def run_single_laser(work_root, spec, flint_te01, omp_threads=4):
     # Extract box fields, energies, probes, and divB
     K_arr, UE_arr, UB_arr, H_arr = [], [], [], []
     probes_out = {tag: [] for tag in ("p1", "p2", "r_in")}
+    import h5py
     with h5py.File(rdir / "Fields0.h5") as f0, h5py.File(rdir / "Fields1.h5") as f1:
         # Discrete divB and rho0 at t=0
         s0 = f0["data/0000000000"]; s1 = f1["data/0000000000"]

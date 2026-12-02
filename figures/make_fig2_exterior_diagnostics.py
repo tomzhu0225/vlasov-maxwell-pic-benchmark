@@ -86,8 +86,10 @@ def panel_b(ax):
     ax.set(ylim=(-72, 58), yticks=[-60, -30, 0, 30], xlim=(0, 48), xticks=[0, 12, 24, 36, 48])
     ax.set_ylabel(r"$B_z$ at $p_-$ ($\mu$T)")
     ax.set_xlabel(r"Light travel $ct$ (mm)")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0), labelspacing=0.25,
-              handlelength=1.8, borderaxespad=0.3)
+    leg = ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0), labelspacing=0.25,
+                    handlelength=1.8, borderaxespad=0.3, frameon=True, facecolor="white",
+                    edgecolor="none", framealpha=0.96)
+    leg.set_zorder(10)
     S.axes(ax)
 
 
@@ -137,7 +139,7 @@ def panel_d(ax):
         ax.bar(x_pec + (i - 1) * w, pec_data[k], w * 0.90, color=cols[k], label=k, zorder=3)
     ax.axvline(1.54, color=S.GREY, lw=0.6, ls=(0, (2.5, 2)), zorder=1)
     ax.set_yscale("log"); ax.set_ylim(1e-14, 25)
-    ax.set_yticks([1e-14, 1e-10, 1e-6, 1e-2])
+    ax.set_yticks([1e-14, 1e-10, 1e-6, 1e-2, 1.0])
     ax.set_xlim(-0.48, 2.74)
     ax.set_xticks([0.0, 1.0, x_pmc],
                   labels=["PEC, $B_n\\neq0$:\n$\\nabla\\cdot B$",

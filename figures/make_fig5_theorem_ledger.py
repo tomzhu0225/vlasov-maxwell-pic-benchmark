@@ -34,7 +34,7 @@ ROWS = [
          assume="Smooth fields\non [0, T];\ncompact plasma,\nR + cT < a",
          scope=[1, 0, 1, 0.5]),
     dict(title="Yee invariance",
-         claim="On a Yee grid with zero\ninitial discrete divergence,\nthe axial field stays zero",
+         claim="On a source-free Yee grid\nwith zero initial divergence,\nthe axial field stays zero",
          used="Figs 2 and 4",
          code=["theorem zero_axial_all_steps (r : ℝ) (s : State)",
                "  (hs : Compatible s) (n : ℕ) :",
@@ -42,8 +42,8 @@ ROWS = [
                "def Compatible (s : State) : Prop :=",
                "  divM s.magnetic = 0 ∧ s.magnetic.z = 0",
                "  ∧ (curlM s.electric).z = 0"],
-         assume="Unbounded\nlattice; finite\ngrids are a\nmodelling bridge",
-         scope=[0.5, 0.5, 1, 1]),
+         assume="Vacuum (J = 0)\nunbounded lattice;\nfinite grids and\nexterior: Tier D",
+         scope=[0.5, 0.5, 0.5, 0.5]),
     dict(title="Phase-volume cap",
          claim="Mass in any phase-space\nregion stays below the cap;\nN markers always show\nthe marker floor",
          used="Figs 3 and 4",
@@ -54,8 +54,8 @@ ROWS = [
                "theorem marker_floor_from_antitone_density",
                "  (hanti : AntitoneOn ψ (Ici 0)) … :",
                "  reported N = 1 → ∃ k, 1−C N ≤ reported k − C k"],
-         assume="Collisionless,\nsmooth phase\nflow",
-         scope=[1, 1, 1, 0]),
+         assume="Collisionless,\nsmooth phase\nflow; periodic\nbox: Tier D",
+         scope=[1, 0.5, 1, 0]),
 ]
 SCOPE_COLS = ["Open box", "Periodic box", "Collisionless", "Collisions, QED"]
 
@@ -102,7 +102,7 @@ def panel_a(ax, width, height):
         y += row_h
     ax.plot([0.02, width - 0.02], [y + 0.02, y + 0.02], color=S.INK, lw=0.7)
     yl = y + 0.22
-    for k, (v, lbl) in enumerate(((1, "Applies"), (0.5, "Needs a modelling assumption"),
+    for k, (v, lbl) in enumerate(((1, "Applies"), (0.5, "Needs a modeling assumption"),
                                   (0, "Does not apply"))):
         xx = [2.85, 3.65, 5.90][k]
         scope_dot(ax, xx, yl, v)

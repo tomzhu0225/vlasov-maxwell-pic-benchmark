@@ -1,6 +1,6 @@
 Collisionless bounds on phase-space readouts
-Supplementary software for Reusing formal Vlasov–Maxwell proofs to certify plasma solver outputs
-22 November 2026
+Supplementary software for Reusing formal Vlasov–Maxwell proofs to audit plasma simulations
+2 December 2026
 
 Run from this directory with Python 3.12, NumPy and SciPy:
 
@@ -14,7 +14,7 @@ count. These are sufficient to recover every sorted prefix. All decisions use a
 0.005 allowance in units of the initial number of electrons. Passing means that
 the readout is consistent with this one-sided constraint. It gives no upper
 bound on trajectory error. The exact physical inputs and the distinction between
-continuous and discrete claims are in Supplementary Note 4.
+continuous and discrete claims are in Supplementary Note 3.
 
     measurements/native.json       16 one-dimensional Smilei run and raw file digests
     measurements/smilei.npz        native count arrays, field peaks and energy readouts
@@ -79,16 +79,16 @@ Formal replay uses the original release's OpenAI object tree and Mathlib:
     python3 check_proof.py --lean /path/to/lean --upstream-build /path/to/upstream/build --mathlib /path/to/mathlib
 
 Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, and the OpenAI
-sources at 4eaee87548250b2682affda7d05d947c05554bae match the original release
-(https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/tag/v1.0.0).
+sources at 4eaee87548250b2682affda7d05d947c05554bae match the benchmark release
+(https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/tag/v2.0.2).
 The files WithinFlow.lean and RetardedPhaseDomain.lean provide the imported phase
 change of variables and characteristic transport. The new Lean module checks
 the all-space 3D implication and the count argument. The periodic 1D reduction
-and the ellipsoidal change of variables are described analytically in Note 4.
+and the ellipsoidal change of variables are described analytically in Note 3.
 stream_profile and cloud_profile check both radial polynomial primitives in Lean.
 The rational cap arithmetic runs separately from the native simulation.
 
-To rebuild Figure 3 and the source workbook from the unpacked software, run
-python3 ../scripts/make_occupancy_figure.py (also requires Matplotlib).
+To rebuild Figures 1--5 and the source workbooks from the benchmark release, run
+python3 -B ../figures/reproduce_all.py (also requires Matplotlib).
 The proof, computational scripts and compact readouts are included here. The
-original WarpX and Smilei exterior-field studies remain in the v1 release.
+WarpX and Smilei exterior-field studies are archived alongside this directory.

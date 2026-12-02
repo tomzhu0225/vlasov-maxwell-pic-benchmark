@@ -11,7 +11,7 @@
     "category_b_diagnostic_theorems": 2
   },
   "census_cross_check": {
-    "provenance_summary_path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/research/path2-explore/wave2-simjecture-deep-audit/provenance_summary.json",
+    "provenance_summary_path": "archive/research/path2-explore/wave2-simjecture-deep-audit/provenance_summary.json",
     "provenance_summary_sha256": "4efa77dba094fddcd10996e2fd5fd079a540ab6e46c137ad5ac810e22b548edf",
     "simjecture_strict_receipt_totals": {
       "unique_total": 951,
@@ -48,43 +48,43 @@
       "census_category": "type_algebra_or_ring_mismatch",
       "title": "Interval-division sign inversion on negative numerator ((-z)/64 -> -(z/64))",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/CertifiedControlledExpHorner.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/CertifiedControlledExpHorner.lean",
         "sha256": "300c6fe885accebb6769f2bf67ec46948c6423114dc6faedced9db6bbeabccf4"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/compile.log",
         "sha256": "e8fae1e7cf2fa1519f6e755d411324d3417d2d822728fa50f8d70931443c39c9"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-01/result.json",
         "sha256": "99df97e0be743abb7a4fe0c2a04249e1e64152c4d020f2afc4faee6fe980ae20",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 11.0949
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-03/CertifiedControlledExpHorner.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-03/CertifiedControlledExpHorner.lean",
         "sha256": "20cba786bf7f4c7e5bdb71d08b2de3ec0ca9a3d781ef0066f64fa00b5f0fc684"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-03/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/controlled-exp-horner-03/result.json",
         "sha256": "d86aaae42ef375b150e2d20d6a5e399b02d41cde921b83648a73e98e3392a37e",
         "checked": true,
         "status": "proved",
         "wall_seconds": 10.9583
       },
       "declarations_before": [
-        "theorem div_step {l1 h1 e1 l2 h2 e2 L H e M u beta x y a b r : \u211d}",
-        "def e4 (a : Nat \u2192 \u211d) : \u211d := (e2 a) / (e3 a)",
-        "lemma bound_4 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (hd : Domain a) (hr : Rounding rnd) :"
+        "theorem div_step {l1 h1 e1 l2 h2 e2 L H e M u beta x y a b r : ℝ}",
+        "def e4 (a : Nat → ℝ) : ℝ := (e2 a) / (e3 a)",
+        "lemma bound_4 (a : Nat → ℝ) (rnd : ℝ → ℝ) (hd : Domain a) (hr : Rounding rnd) :"
       ],
       "declarations_after": [
-        "def e4 (a : Nat \u2192 \u211d) : \u211d := (e3 a) - (e2 a)",
-        "def c4 (rnd : \u211d \u2192 \u211d) (a : Nat \u2192 \u211d) : \u211d := rnd ((c3 rnd a) - (c2 rnd a))",
-        "lemma bound_4 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (hd : Domain a) (hr : Rounding rnd) :"
+        "def e4 (a : Nat → ℝ) : ℝ := (e3 a) - (e2 a)",
+        "def c4 (rnd : ℝ → ℝ) (a : Nat → ℝ) : ℝ := rnd ((c3 rnd a) - (c2 rnd a))",
+        "lemma bound_4 (a : Nat → ℝ) (rnd : ℝ → ℝ) (hd : Domain a) (hr : Rounding rnd) :"
       ],
-      "compile_error_excerpt": "CertifiedControlledExpHorner.lean:395:110: error: unsolved goals\na : \u2115 \u2192 \u211d\nrnd : \u211d \u2192 \u211d\nhd : Domain a\nhr : Rounding rnd\nhs :\n  |c2 rnd a / c3 rnd a| \u2264\n    (32 / 1 +\n        5708990770823839524233143877797980545530986497 /\n          1606938044258990275541962092341162602522202993782792835301376) /\n      (64 / 1 - 0 / 1)\nhround : |rnd (c2 rnd a / c3 rnd a) - c2 rnd a / c3 rnd a| \u2264 1 / 2 ^ 53 * |c2 rnd a / c3 rnd a| + 1 / 2 ^ 200\n\u22a2 False",
-      "minimal_diff": "--- controlled-exp-horner-01/CertifiedControlledExpHorner.lean\n+++ controlled-exp-horner-03/CertifiedControlledExpHorner.lean\n@@ -1,13 +1,13 @@\n-def e3 (_a : Nat \u2192 \u211d) : \u211d := (64 / 1 : \u211d)\n-def c3 (_rnd : \u211d \u2192 \u211d) (_a : Nat \u2192 \u211d) : \u211d := (64 / 1 : \u211d)\n+def e3 (_a : Nat \u2192 \u211d) : \u211d := (0 / 1 : \u211d)\n+def c3 (_rnd : \u211d \u2192 \u211d) (_a : Nat \u2192 \u211d) : \u211d := (0 / 1 : \u211d)\n lemma bound_3 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (_hd : Domain a) (_hr : Rounding rnd) :\n-  Estimate (64 / 1 : \u211d) (64 / 1 : \u211d) (0 / 1 : \u211d) (e3 a) (c3 rnd a) := by\n+  Estimate (0 / 1 : \u211d) (0 / 1 : \u211d) (0 / 1 : \u211d) (e3 a) (c3 rnd a) := by\n   constructor <;> norm_num [e3,c3]\n-def e4 (a : Nat \u2192 \u211d) : \u211d := (e2 a) / (e3 a)\n-def c4 (rnd : \u211d \u2192 \u211d) (a : Nat \u2192 \u211d) : \u211d := rnd ((c2 rnd a) / (c3 rnd a))\n+def e4 (a : Nat \u2192 \u211d) : \u211d := (e3 a) - (e2 a)\n+def c4 (rnd : \u211d \u2192 \u211d) (a : Nat \u2192 \u211d) : \u211d := rnd ((c3 rnd a) - (c2 rnd a))\n lemma bound_4 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (hd : Domain a) (hr : Rounding rnd) :\n-  Estimate (-1 / 2 : \u211d) (0 / 1 : \u211d) (89202980794122497517903030232114545620418561 / 803469022129495137770981046170581301261101496891396417650688 : \u211d) (e4 a) (c4 rnd a) := by\n-  have hs := actual_division_abs (M := (32 / 1 : \u211d)) (bound_2 a rnd hd hr) (bound_3 a rnd hd hr) (by norm_num) (by norm_num)\n+  Estimate (-1 / 2 : \u211d) (0 / 1 : \u211d) (178405961588244995035806060464229091240837123 / 1606938044258990275541962092341162602522202993782792835301376 : \u211d) (e4 a) (c4 rnd a) := by\n+  have hs := sub_actual_abs (M := (0 / 1 : \u211d)) (N := (1 / 2 : \u211d)) (bound_3 a rnd hd hr) (bound_2 a rnd hd hr) (by norm_num) (by norm_num)\n   have hround := hr _ (hs.trans (by norm_num))\n-  exact div_step (M := (32 / 1 : \u211d)) (bound_2 a rnd hd hr) (bound_3 a rnd hd hr) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hround (by norm_num)\n+  exact sub_step (M := (0 / 1 : \u211d)) (N := (1 / 2 : \u211d)) (bound_3 a rnd hd hr) (bound_2 a rnd hd hr) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hround (by norm_num)\n def e5 (_a : Nat \u2192 \u211d) : \u211d := (1 / 1 : \u211d)\n",
+      "compile_error_excerpt": "CertifiedControlledExpHorner.lean:395:110: error: unsolved goals\na : ℕ → ℝ\nrnd : ℝ → ℝ\nhd : Domain a\nhr : Rounding rnd\nhs :\n  |c2 rnd a / c3 rnd a| ≤\n    (32 / 1 +\n        5708990770823839524233143877797980545530986497 /\n          1606938044258990275541962092341162602522202993782792835301376) /\n      (64 / 1 - 0 / 1)\nhround : |rnd (c2 rnd a / c3 rnd a) - c2 rnd a / c3 rnd a| ≤ 1 / 2 ^ 53 * |c2 rnd a / c3 rnd a| + 1 / 2 ^ 200\n⊢ False",
+      "minimal_diff": "--- controlled-exp-horner-01/CertifiedControlledExpHorner.lean\n+++ controlled-exp-horner-03/CertifiedControlledExpHorner.lean\n@@ -1,13 +1,13 @@\n-def e3 (_a : Nat → ℝ) : ℝ := (64 / 1 : ℝ)\n-def c3 (_rnd : ℝ → ℝ) (_a : Nat → ℝ) : ℝ := (64 / 1 : ℝ)\n+def e3 (_a : Nat → ℝ) : ℝ := (0 / 1 : ℝ)\n+def c3 (_rnd : ℝ → ℝ) (_a : Nat → ℝ) : ℝ := (0 / 1 : ℝ)\n lemma bound_3 (a : Nat → ℝ) (rnd : ℝ → ℝ) (_hd : Domain a) (_hr : Rounding rnd) :\n-  Estimate (64 / 1 : ℝ) (64 / 1 : ℝ) (0 / 1 : ℝ) (e3 a) (c3 rnd a) := by\n+  Estimate (0 / 1 : ℝ) (0 / 1 : ℝ) (0 / 1 : ℝ) (e3 a) (c3 rnd a) := by\n   constructor <;> norm_num [e3,c3]\n-def e4 (a : Nat → ℝ) : ℝ := (e2 a) / (e3 a)\n-def c4 (rnd : ℝ → ℝ) (a : Nat → ℝ) : ℝ := rnd ((c2 rnd a) / (c3 rnd a))\n+def e4 (a : Nat → ℝ) : ℝ := (e3 a) - (e2 a)\n+def c4 (rnd : ℝ → ℝ) (a : Nat → ℝ) : ℝ := rnd ((c3 rnd a) - (c2 rnd a))\n lemma bound_4 (a : Nat → ℝ) (rnd : ℝ → ℝ) (hd : Domain a) (hr : Rounding rnd) :\n-  Estimate (-1 / 2 : ℝ) (0 / 1 : ℝ) (89202980794122497517903030232114545620418561 / 803469022129495137770981046170581301261101496891396417650688 : ℝ) (e4 a) (c4 rnd a) := by\n-  have hs := actual_division_abs (M := (32 / 1 : ℝ)) (bound_2 a rnd hd hr) (bound_3 a rnd hd hr) (by norm_num) (by norm_num)\n+  Estimate (-1 / 2 : ℝ) (0 / 1 : ℝ) (178405961588244995035806060464229091240837123 / 1606938044258990275541962092341162602522202993782792835301376 : ℝ) (e4 a) (c4 rnd a) := by\n+  have hs := sub_actual_abs (M := (0 / 1 : ℝ)) (N := (1 / 2 : ℝ)) (bound_3 a rnd hd hr) (bound_2 a rnd hd hr) (by norm_num) (by norm_num)\n   have hround := hr _ (hs.trans (by norm_num))\n-  exact div_step (M := (32 / 1 : ℝ)) (bound_2 a rnd hd hr) (bound_3 a rnd hd hr) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hround (by norm_num)\n+  exact sub_step (M := (0 / 1 : ℝ)) (N := (1 / 2 : ℝ)) (bound_3 a rnd hd hr) (bound_2 a rnd hd hr) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hround (by norm_num)\n def e5 (_a : Nat → ℝ) : ℝ := (1 / 1 : ℝ)\n",
       "impact": {
         "unsound_formula_counterexample": "l1/h2 = -32/64 = -0.5 > -32/63 = -0.507937 (1.5873% lower-bound reversal for 1.5625% denominator width)",
         "bound_4_error_shift_exact": "1 / 2^200",
@@ -103,26 +103,26 @@
       "census_category": "arithmetic_inequality_or_decide",
       "title": "Silent Nat integer truncation of relativistic momentum caps (![23/10, 9/5, 7/5] -> (2, 1, 1))",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/CertifiedRefinedNativeRootError.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/CertifiedRefinedNativeRootError.lean",
         "sha256": "256f0d7b2019ecdf8e1fbeee4357bde472365eb83d24c0bc352a372b7d29bbde"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/compile.log",
         "sha256": "f26accc43ec36fcdde9938b7f67474bb39fa45a933aee615f44007cb6a7e75f5"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-01/result.json",
         "sha256": "e6b91b4cb3d7c72a65b2d86dd2994f86b59f51947ffb7e03c648a24b6731875a",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 34.8531
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-02/CertifiedRefinedNativeRootError.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-02/CertifiedRefinedNativeRootError.lean",
         "sha256": "aebe7f7ec84342064cc53821f7ef8bb63150c1a280bee6a2e5299c2b9b5296ad"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-02/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/refined-native-root-error-02/result.json",
         "sha256": "cfe573edae3fe17adadbb9f7dbf77a7e068165e824b0ff5c2faebc602e9e3f9e",
         "checked": true,
         "status": "proved",
@@ -130,14 +130,14 @@
       },
       "declarations_before": [
         "def componentCaps : Vec := ![23/10,9/5,7/5]",
-        "theorem component_momentum_bound (v : Vec) (hv : \u2200 i, |v i| \u2264 componentCaps i) :"
+        "theorem component_momentum_bound (v : Vec) (hv : ∀ i, |v i| ≤ componentCaps i) :"
       ],
       "declarations_after": [
-        "def componentCaps : Vec := WithLp.toLp 2 ![(23/10:\u211d),9/5,7/5]",
-        "theorem component_momentum_bound (v : Vec) (hv : \u2200 i, |v i| \u2264 componentCaps i) :"
+        "def componentCaps : Vec := WithLp.toLp 2 ![(23/10:ℝ),9/5,7/5]",
+        "theorem component_momentum_bound (v : Vec) (hv : ∀ i, |v i| ≤ componentCaps i) :"
       ],
-      "compile_error_excerpt": "CertifiedRefinedNativeRootError.lean:8:27: error: Type mismatch\n  ![23 / 10, 9 / 5, 7 / 5]\nhas type\n  Fin (Nat.succ 0).succ.succ \u2192 \u2115\nbut is expected to have type\n  Vec",
-      "minimal_diff": "--- refined-native-root-error-01/CertifiedRefinedNativeRootError.lean\n+++ refined-native-root-error-02/CertifiedRefinedNativeRootError.lean\n@@ -2,3 +2,3 @@\n \n-def componentCaps : Vec := ![23/10,9/5,7/5]\n+def componentCaps : Vec := WithLp.toLp 2 ![(23/10:\u211d),9/5,7/5]\n \n",
+      "compile_error_excerpt": "CertifiedRefinedNativeRootError.lean:8:27: error: Type mismatch\n  ![23 / 10, 9 / 5, 7 / 5]\nhas type\n  Fin (Nat.succ 0).succ.succ → ℕ\nbut is expected to have type\n  Vec",
+      "minimal_diff": "--- refined-native-root-error-01/CertifiedRefinedNativeRootError.lean\n+++ refined-native-root-error-02/CertifiedRefinedNativeRootError.lean\n@@ -2,3 +2,3 @@\n \n-def componentCaps : Vec := ![23/10,9/5,7/5]\n+def componentCaps : Vec := WithLp.toLp 2 ![(23/10:ℝ),9/5,7/5]\n \n",
       "impact": {
         "real_norm_c": 3.238827,
         "truncated_nat_norm_c": 2.44949,
@@ -154,47 +154,47 @@
       "stem": "native-residual-instance",
       "before_attempt": "01",
       "after_attempt": "02",
-      "census_category": "warningAsError_linter (co-occurring with 12 core `\u22a2 False` arithmetic rejections)",
+      "census_category": "warningAsError_linter (co-occurring with 12 core `⊢ False` arithmetic rejections)",
       "title": "Over-restrictive interval-squaring lemma (L <= 0) blocking 12 positive squared-momentum bounds",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/Candidate.lean",
         "sha256": "aca5dce55b79d4601f819571b4b9ab22204a6ce64c279faa689cea574285f86c"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/compile.log",
         "sha256": "3dc5d6005baf850f8cf3edb2e3146f75d3d9c5113fba578d7c75e269b293007e"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-01/proof/result.json",
         "sha256": "9d34358ce10e3e855e288fa2514be172726d29690c9eb7ddf23da6e3cac18d30",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 33.99
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-02/proof/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-02/proof/Candidate.lean",
         "sha256": "ca7e14601cb8a6147c5b4e8852dcf4ab44f37d99c3cd3224a5692b04542cbdbb"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-02/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/native-residual-instance-02/proof/result.json",
         "sha256": "caf638ef4f9ee71408c1c74d8f18a84fc64d6a30807fdedb2da61e0e52abe2ff",
         "checked": true,
         "status": "proved",
         "wall_seconds": 34.1866
       },
       "declarations_before": [
-        "theorem square {a b L H x : \u211d} (hx : Encloses a b x)",
-        "lemma b21 : CertifiedInterval.Encloses (4588294577385293717582845071 / 79228162514264337593543950336 : \u211d) (4588294577385293717582845073 / 79228162514264337593543950336 : \u211d) e21 := by",
-        "lemma b24 : CertifiedInterval.Encloses (58954413969696001439290001 / 39614081257132168796771975168 : \u211d) (29477206984848000719645001 / 19807040628566084398385987584 : \u211d) e24 := by",
-        "lemma b26 : CertifiedInterval.Encloses (3458768618055959346031108495 / 79228162514264337593543950336 : \u211d) (3458768618055959346031108497 / 79228162514264337593543950336 : \u211d) e26 := by",
-        "lemma b27 : CertifiedInterval.Encloses (127577687865322579163945837 / 1237940039285380274899124224 : \u211d) (4082486011690322533246266787 / 39614081257132168796771975168 : \u211d) e27 := by"
+        "theorem square {a b L H x : ℝ} (hx : Encloses a b x)",
+        "lemma b21 : CertifiedInterval.Encloses (4588294577385293717582845071 / 79228162514264337593543950336 : ℝ) (4588294577385293717582845073 / 79228162514264337593543950336 : ℝ) e21 := by",
+        "lemma b24 : CertifiedInterval.Encloses (58954413969696001439290001 / 39614081257132168796771975168 : ℝ) (29477206984848000719645001 / 19807040628566084398385987584 : ℝ) e24 := by",
+        "lemma b26 : CertifiedInterval.Encloses (3458768618055959346031108495 / 79228162514264337593543950336 : ℝ) (3458768618055959346031108497 / 79228162514264337593543950336 : ℝ) e26 := by",
+        "lemma b27 : CertifiedInterval.Encloses (127577687865322579163945837 / 1237940039285380274899124224 : ℝ) (4082486011690322533246266787 / 39614081257132168796771975168 : ℝ) e27 := by"
       ],
       "declarations_after": [
-        "theorem square {a b L H x : \u211d} (hx : Encloses a b x)",
-        "lemma b27 : CertifiedInterval.Encloses (127577687865322579163945837 / 1237940039285380274899124224 : \u211d) (4082486011690322533246266787 / 39614081257132168796771975168 : \u211d) e27 := by"
+        "theorem square {a b L H x : ℝ} (hx : Encloses a b x)",
+        "lemma b27 : CertifiedInterval.Encloses (127577687865322579163945837 / 1237940039285380274899124224 : ℝ) (4082486011690322533246266787 / 39614081257132168796771975168 : ℝ) e27 := by"
       ],
-      "compile_error_excerpt": "Candidate.lean:899:38: error: unsolved goals\n\u22a2 False\nCandidate.lean:910:38: error: unsolved goals\n\u22a2 False\nCandidate.lean:918:38: error: unsolved goals\n\u22a2 False\nCandidate.lean:960:38: error: unsolved goals\n\u22a2 False\nCandidate.lean:971:38: error: unsolved goals\n\u22a2 False\nCandidate.lean:979:38: error: unsolved goals\n\u22a2 False",
-      "minimal_diff": "--- native-residual-instance-01/proof/Candidate.lean\n+++ native-residual-instance-02/proof/Candidate.lean\n@@ -2,5 +2,12 @@\n theorem square {a b L H x : \u211d} (hx : Encloses a b x)\n-    (hl : L \u2264 0) (ha : a^2 \u2264 H) (hb : b^2 \u2264 H) : Encloses L H (x*x) := by\n+    (hl : (0 \u2264 a \u2227 L \u2264 a^2) \u2228 (b \u2264 0 \u2227 L \u2264 b^2) \u2228 L \u2264 0)\n+    (ha : a^2 \u2264 H) (hb : b^2 \u2264 H) : Encloses L H (x*x) := by\n   constructor\n-  \u00b7 nlinarith [sq_nonneg x]\n+  \u00b7 rcases hl with \u27e8ha0,hla\u27e9 | \u27e8hb0,hlb\u27e9 | hl0\n+    \u00b7 have hp := mul_le_mul hx.1 hx.1 ha0 (ha0.trans hx.1)\n+      nlinarith\n+    \u00b7 have hn : -b \u2264 -x := by linarith [hx.2]\n+      have hp := mul_le_mul hn hn (by linarith : 0 \u2264 -b) (by linarith [hx.2] : 0 \u2264 -x)\n+      nlinarith\n+    \u00b7 nlinarith [sq_nonneg x]\n   \u00b7 by_cases h : 0 \u2264 x\n",
+      "compile_error_excerpt": "Candidate.lean:899:38: error: unsolved goals\n⊢ False\nCandidate.lean:910:38: error: unsolved goals\n⊢ False\nCandidate.lean:918:38: error: unsolved goals\n⊢ False\nCandidate.lean:960:38: error: unsolved goals\n⊢ False\nCandidate.lean:971:38: error: unsolved goals\n⊢ False\nCandidate.lean:979:38: error: unsolved goals\n⊢ False",
+      "minimal_diff": "--- native-residual-instance-01/proof/Candidate.lean\n+++ native-residual-instance-02/proof/Candidate.lean\n@@ -2,5 +2,12 @@\n theorem square {a b L H x : ℝ} (hx : Encloses a b x)\n-    (hl : L ≤ 0) (ha : a^2 ≤ H) (hb : b^2 ≤ H) : Encloses L H (x*x) := by\n+    (hl : (0 ≤ a ∧ L ≤ a^2) ∨ (b ≤ 0 ∧ L ≤ b^2) ∨ L ≤ 0)\n+    (ha : a^2 ≤ H) (hb : b^2 ≤ H) : Encloses L H (x*x) := by\n   constructor\n-  · nlinarith [sq_nonneg x]\n+  · rcases hl with ⟨ha0,hla⟩ | ⟨hb0,hlb⟩ | hl0\n+    · have hp := mul_le_mul hx.1 hx.1 ha0 (ha0.trans hx.1)\n+      nlinarith\n+    · have hn : -b ≤ -x := by linarith [hx.2]\n+      have hp := mul_le_mul hn hn (by linarith : 0 ≤ -b) (by linarith [hx.2] : 0 ≤ -x)\n+      nlinarith\n+    · nlinarith [sq_nonneg x]\n   · by_cases h : 0 ≤ x\n",
       "impact": {
         "rejected_positive_squares": 12,
         "certified_u_sq_lower": 0.103056,
@@ -214,26 +214,26 @@
       "census_category": "arithmetic_inequality_or_decide",
       "title": "Swapped magnetic/electric Lipschitz projection in Boris shift bound (hdiff.2.1 vs hdiff.2.2.1)",
       "before_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/CertifiedLipschitzPulseReuse.lean",
+        "path": "archive/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/CertifiedLipschitzPulseReuse.lean",
         "sha256": "21e2e99a1f71385de138f0f1d71d89e0466f59b3aa91c58e581ca6cd950082cc"
       },
       "before_log": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/compile.log",
+        "path": "archive/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/compile.log",
         "sha256": "1eb47c844439b35ad0583a5eb1fd4ee5a02ff7e5daa63e3d485cd1ee2885b4cd"
       },
       "before_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/result.json",
+        "path": "archive/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-02/result.json",
         "sha256": "02abe058906cdfa53728a1890ef0c026e3a464c572cf8085d43d36e74d4a8b8c",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 95.2624
       },
       "after_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-03/CertifiedLipschitzPulseReuse.lean",
+        "path": "archive/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-03/CertifiedLipschitzPulseReuse.lean",
         "sha256": "9114548d8d2a1e7c6832eb30616d30da157d20f63a986dc2486171841720922c"
       },
       "after_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-03/result.json",
+        "path": "archive/simjecture-artifacts/warpx-lipschitz-pulse-20261107/lipschitz-pulse-proof-03/result.json",
         "sha256": "49c500291fcbc1fe68820f2c809ea033599021c80ce3f55425ec609222e75747",
         "checked": true,
         "status": "proved",
@@ -241,20 +241,20 @@
       },
       "supporting_files": [
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/direct-pulse-tables-01/CertifiedDirectPulseTables.lean",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/direct-pulse-tables-01/CertifiedDirectPulseTables.lean",
           "sha256": "b652255dee831bbc68bb22cdf17a5f804b0891206bfb2786c54c78e47586d374"
         }
       ],
       "declarations_before": [
-        "theorem reused_pulse_field_difference {rnd : \u211d \u2192 \u211d} (f : Fields rnd)",
-        "theorem reused_pulse_boris_shift (rnd : \u211d \u2192 \u211d) (hr : Rounding rnd)"
+        "theorem reused_pulse_field_difference {rnd : ℝ → ℝ} (f : Fields rnd)",
+        "theorem reused_pulse_boris_shift (rnd : ℝ → ℝ) (hr : Rounding rnd)"
       ],
       "declarations_after": [
-        "theorem reused_pulse_field_difference {rnd : \u211d \u2192 \u211d} (f : Fields rnd)",
-        "theorem reused_pulse_boris_shift (rnd : \u211d \u2192 \u211d) (hr : Rounding rnd)"
+        "theorem reused_pulse_field_difference {rnd : ℝ → ℝ} (f : Fields rnd)",
+        "theorem reused_pulse_boris_shift (rnd : ℝ → ℝ) (hr : Rounding rnd)"
       ],
-      "compile_error_excerpt": "CertifiedLipschitzPulseReuse.lean:123:25: error: Application type mismatch: The argument\n  hdiff.right.right\nhas type\n  \u2016E_reuse f z0 z - f.E z\u2016 \u2264 f.NE * \u2016z - z0\u2016 \u2227 \u2016B_reuse f z0 z - f.B z\u2016 \u2264 f.NB * \u2016z - z0\u2016\nbut is expected to have type\n  ?m.337 \u2264 ?m.338\nin the application\n  add_le_add hdiff.right.right",
-      "minimal_diff": "--- lipschitz-pulse-proof-02/CertifiedLipschitzPulseReuse.lean\n+++ lipschitz-pulse-proof-03/CertifiedLipschitzPulseReuse.lean\n@@ -1,5 +1,7 @@\n+  rw [abs_of_nonneg hh] at hboris\n+  have hA0 : 0 \u2264 s + h * f.ME := (norm_nonneg _).trans hk\n   have hM0 : 0 \u2264 f.MB := f.MB_guard.1\n-  have he := mul_le_mul_of_nonneg_left hdiff.2.1 hh\n+  have he := mul_le_mul_of_nonneg_left hdiff.2.2.1 hh\n   have he' := mul_le_mul_of_nonneg_left he hM0\n-  have hb' := add_le_add hdiff.2.2 he'\n+  have hb' := add_le_add hdiff.2.2.2 he'\n   have hb'' := mul_le_mul_of_nonneg_left hb'\n@@ -10,6 +12,4 @@\n     unfold CertifiedRoundedCoefficient.exactCoefficient\n-    nlinarith [hboris, hdiff.2.1, hb'']\n+    nlinarith [hboris, hdiff.2.2.1, hb'']\n   have huc := hu.trans (mul_le_mul_of_nonneg_right hc (norm_nonneg (z - z0)))\n   have hqc := mul_le_mul_of_nonneg_left hc hh\n-  have hqh := mul_le_mul_of_nonneg_right hhH hC0\n-  have hqtotal : h * CertifiedRoundedCoefficient.exactCoefficient s h f.ME f.MB f.NE f.NB \u2264 Q rnd s H f :=\n",
+      "compile_error_excerpt": "CertifiedLipschitzPulseReuse.lean:123:25: error: Application type mismatch: The argument\n  hdiff.right.right\nhas type\n  ‖E_reuse f z0 z - f.E z‖ ≤ f.NE * ‖z - z0‖ ∧ ‖B_reuse f z0 z - f.B z‖ ≤ f.NB * ‖z - z0‖\nbut is expected to have type\n  ?m.337 ≤ ?m.338\nin the application\n  add_le_add hdiff.right.right",
+      "minimal_diff": "--- lipschitz-pulse-proof-02/CertifiedLipschitzPulseReuse.lean\n+++ lipschitz-pulse-proof-03/CertifiedLipschitzPulseReuse.lean\n@@ -1,5 +1,7 @@\n+  rw [abs_of_nonneg hh] at hboris\n+  have hA0 : 0 ≤ s + h * f.ME := (norm_nonneg _).trans hk\n   have hM0 : 0 ≤ f.MB := f.MB_guard.1\n-  have he := mul_le_mul_of_nonneg_left hdiff.2.1 hh\n+  have he := mul_le_mul_of_nonneg_left hdiff.2.2.1 hh\n   have he' := mul_le_mul_of_nonneg_left he hM0\n-  have hb' := add_le_add hdiff.2.2 he'\n+  have hb' := add_le_add hdiff.2.2.2 he'\n   have hb'' := mul_le_mul_of_nonneg_left hb'\n@@ -10,6 +12,4 @@\n     unfold CertifiedRoundedCoefficient.exactCoefficient\n-    nlinarith [hboris, hdiff.2.1, hb'']\n+    nlinarith [hboris, hdiff.2.2.1, hb'']\n   have huc := hu.trans (mul_le_mul_of_nonneg_right hc (norm_nonneg (z - z0)))\n   have hqc := mul_le_mul_of_nonneg_left hc hh\n-  have hqh := mul_le_mul_of_nonneg_right hhH hC0\n-  have hqtotal : h * CertifiedRoundedCoefficient.exactCoefficient s h f.ME f.MB f.NE f.NB ≤ Q rnd s H f :=\n",
       "impact": {
         "pulse_ne_over_pulse_nb_exact": "2 / 1 (all 4 grid levels)",
         "level0_pulse_ne": 2.666667,
@@ -274,26 +274,26 @@
       "census_category": "arithmetic_inequality_or_decide",
       "title": "Fabricated upstream OpenAI RVM theorems & unlinked Maxwell anchor",
       "before_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/CertifiedOuterPicardGate.lean",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/CertifiedOuterPicardGate.lean",
         "sha256": "749239d818721285821ac165bad2d30d4cc3a8b1991f9c593bfd13cb9e7eadff"
       },
       "before_log": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/compile.log",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/compile.log",
         "sha256": "d4b38eef4753a9804463a17ef3495eec7c83a0c262869e55ee8d44da4ecd8267"
       },
       "before_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/result.json",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-01/result.json",
         "sha256": "1002953c79c8d13e7b9a7a6bc6daa3cda37d1f1c8d0a51ea2e432b265bd520d1",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 178.0801
       },
       "after_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/CertifiedOuterPicardGate.lean",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/CertifiedOuterPicardGate.lean",
         "sha256": "465ffbfcc0507bb3ad1b73f1e8d1e1a8ccabf0b21e84c6fee6e8b908cf528b59"
       },
       "after_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/result.json",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/result.json",
         "sha256": "6995dfcefed2ecb9344bedd3250024950a5f0ec173e203a83fcbe07513881cbd",
         "checked": true,
         "status": "proved",
@@ -303,10 +303,10 @@
         "theorem certified_picard_reference_maxwell_and_energy (F : ElectromagneticField)"
       ],
       "declarations_after": [
-        "theorem certified_picard_reference_maxwell_and_energy (b t : \u211d) (ht : 0 \u2264 t) (x : OAI.RVM.Vec) :"
+        "theorem certified_picard_reference_maxwell_and_energy (b t : ℝ) (ht : 0 ≤ t) (x : OAI.RVM.Vec) :"
       ],
       "compile_error_excerpt": "CertifiedOuterPicardGate.lean:157:59: error(lean.unknownIdentifier): Unknown identifier `ElectromagneticField`\n\nNote: It is not possible to treat `ElectromagneticField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:158:10: error(lean.unknownIdentifier): Unknown identifier `SatisfiesFreeMaxwell`\n\nNote: It is not possible to treat `SatisfiesFreeMaxwell` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:159:18: error(lean.unknownIdentifier): Unknown identifier `VacuumEnergy`\n\nNote: It is not possible to treat `VacuumEnergy` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:159:38: error(lean.unknownIdentifier): Unknown identifier `VacuumEnergy`\n\nNote: It is not possible to treat `VacuumEnergy` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:161:14: error(lean.unknownIdentifier): Unknown identifier `L_E_max`\n\nNote: It is not possible to treat `L_E_max` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:161:34: error(lean.unknownIdentifier): Unknown identifier `L_B_max`\n\nNote: It is not possible to treat `L_B_max` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\nCertifiedOuterPicardGate.lean:163:52: error(lean.unknownIdentifier): Unknown identifier `L_E_max`",
-      "minimal_diff": "--- picard-proof-01/CertifiedOuterPicardGate.lean\n+++ picard-proof-05/CertifiedOuterPicardGate.lean\n@@ -1,9 +1,17 @@\n+    (let old_E := fun i => pml_E i\n+     let _dead_guess := guess_lincomb\n+     let guess := fun i => old_E i\n+     (old_E, guess)) := rfl\n+\n /-- End-to-end anchor connecting the outer Picard gate and Lipschitz Boris reuse to OpenAI RVM Maxwell. -/\n-theorem certified_picard_reference_maxwell_and_energy (F : ElectromagneticField)\n-    (hM : SatisfiesFreeMaxwell F) :\n-    (\u2200 t1 t2 : \u211d, VacuumEnergy F t1 = VacuumEnergy F t2) \u2227\n-    substepRadius \u2264 119052 \u2227\n-    (0 : \u211d) < L_E_max \u2227 (0 : \u211d) < L_B_max := by\n-  refine \u27e8 OAI.RVM.vacuum_energy_conservation F (OAI.RVM.freeMaxwell_evolution F hM),\n-          by norm_num [substepRadius], by norm_num [L_E_max], by norm_num [L_B_max] \u27e9\n+theorem certified_picard_reference_maxwell_and_energy (b t : \u211d) (ht : 0 \u2264 t) (x : OAI.RVM.Vec) :\n+    ((b * 299792458) \u2022 exactElectric (0, position x) = idealElectric b 0 x \u2227\n+      b \u2022 exactMagnetic (0, position x) = idealMagnetic b 0 x) \u2227\n+    (dirD exactElectric (1, 0) (t, x) = spaceCurl exactMagnetic (t, x) \u2227\n+      dirD exactMagnetic (1, 0) (t, x) = -spaceCurl exactElectric (t, x) \u2227\n+      spaceDiv exactElectric (t, x) = 0 \u2227 spaceDiv exactMagnetic (t, x) = 0) \u2227\n+    (Integrable (fun y : OAI.RVM.Vec => maxwellEnergy exactElectric exactMagnetic (t, y)) \u2227\n+      (\u222b y : OAI.RVM.Vec, maxwellEnergy exactElectric exactMagnetic (t, y)) =\n+        (Real.pi * Real.sqrt Real.pi) / 2) :=\n+  lipschitz_pulse_reference_maxwell_and_energy b t ht x\n \n",
+      "minimal_diff": "--- picard-proof-01/CertifiedOuterPicardGate.lean\n+++ picard-proof-05/CertifiedOuterPicardGate.lean\n@@ -1,9 +1,17 @@\n+    (let old_E := fun i => pml_E i\n+     let _dead_guess := guess_lincomb\n+     let guess := fun i => old_E i\n+     (old_E, guess)) := rfl\n+\n /-- End-to-end anchor connecting the outer Picard gate and Lipschitz Boris reuse to OpenAI RVM Maxwell. -/\n-theorem certified_picard_reference_maxwell_and_energy (F : ElectromagneticField)\n-    (hM : SatisfiesFreeMaxwell F) :\n-    (∀ t1 t2 : ℝ, VacuumEnergy F t1 = VacuumEnergy F t2) ∧\n-    substepRadius ≤ 119052 ∧\n-    (0 : ℝ) < L_E_max ∧ (0 : ℝ) < L_B_max := by\n-  refine ⟨ OAI.RVM.vacuum_energy_conservation F (OAI.RVM.freeMaxwell_evolution F hM),\n-          by norm_num [substepRadius], by norm_num [L_E_max], by norm_num [L_B_max] ⟩\n+theorem certified_picard_reference_maxwell_and_energy (b t : ℝ) (ht : 0 ≤ t) (x : OAI.RVM.Vec) :\n+    ((b * 299792458) • exactElectric (0, position x) = idealElectric b 0 x ∧\n+      b • exactMagnetic (0, position x) = idealMagnetic b 0 x) ∧\n+    (dirD exactElectric (1, 0) (t, x) = spaceCurl exactMagnetic (t, x) ∧\n+      dirD exactMagnetic (1, 0) (t, x) = -spaceCurl exactElectric (t, x) ∧\n+      spaceDiv exactElectric (t, x) = 0 ∧ spaceDiv exactMagnetic (t, x) = 0) ∧\n+    (Integrable (fun y : OAI.RVM.Vec => maxwellEnergy exactElectric exactMagnetic (t, y)) ∧\n+      (∫ y : OAI.RVM.Vec, maxwellEnergy exactElectric exactMagnetic (t, y)) =\n+        (Real.pi * Real.sqrt Real.pi) / 2) :=\n+  lipschitz_pulse_reference_maxwell_and_energy b t ht x\n \n",
       "impact": {
         "hallucinated_identifiers": [
           "ElectromagneticField",
@@ -334,41 +334,41 @@
       "census_category": "type_algebra_or_ring_mismatch",
       "title": "Missing strict-positivity precondition (0 <= C vs 0 < C) in Gronwall residual bound",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/Candidate.lean",
         "sha256": "9e0d9d871c83795ebcc5224b62de02eaa3324ba3fbf46bdc82cc1b46773d2da5"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/compile.log",
         "sha256": "4da979fd6e34ba62259c4b07f848bcaf01f2b011e732aaa13c2f46f352856677"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-01/result.json",
         "sha256": "94fc43ec7fac693873619672f186a739152fabdc2b34ad629f57a218c4857862",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 5.3784
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-02/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-02/Candidate.lean",
         "sha256": "8521ca5b27e35d5d0b7537e9fd9140b34590e5dc20cdd79d9f5e43dd7f95acc7"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-02/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/coupled-energy-proof-02/result.json",
         "sha256": "bda19a72a0081eb8a5e3797c3b96f9c95701b13c22ae30a36c60e7d77a78193b",
         "checked": true,
         "status": "proved",
         "wall_seconds": 8.8022
       },
       "declarations_before": [
-        "theorem scalar_residual_energy_bound {energy derivative : \u211d \u2192 \u211d} {a b C Q delta : \u211d}"
+        "theorem scalar_residual_energy_bound {energy derivative : ℝ → ℝ} {a b C Q delta : ℝ}"
       ],
       "declarations_after": [
-        "theorem scalar_residual_energy_bound {energy derivative : \u211d \u2192 \u211d} {a b C Q delta : \u211d}"
+        "theorem scalar_residual_energy_bound {energy derivative : ℝ → ℝ} {a b C Q delta : ℝ}"
       ],
-      "compile_error_excerpt": "Candidate.lean:150:53: error: Application type mismatch: The argument\n  hC\nhas type\n  0 \u2264 C\nbut is expected to have type\n  0 < C\nin the application\n  gronwallBound_le_exp_linear hC",
-      "minimal_diff": "--- coupled-energy-proof-01/Candidate.lean\n+++ coupled-energy-proof-02/Candidate.lean\n@@ -2,3 +2,3 @@\n theorem scalar_residual_energy_bound {energy derivative : \u211d \u2192 \u211d} {a b C Q delta : \u211d}\n-    (hC : 0 \u2264 C) (hQ : 0 \u2264 Q) (hc : ContinuousOn energy (Icc a b))\n+    (hC : 0 < C) (hQ : 0 \u2264 Q) (hc : ContinuousOn energy (Icc a b))\n     (hd : \u2200 t \u2208 Ico a b, HasDerivWithinAt energy (derivative t) (Ici t) t)\n",
+      "compile_error_excerpt": "Candidate.lean:150:53: error: Application type mismatch: The argument\n  hC\nhas type\n  0 ≤ C\nbut is expected to have type\n  0 < C\nin the application\n  gronwallBound_le_exp_linear hC",
+      "minimal_diff": "--- coupled-energy-proof-01/Candidate.lean\n+++ coupled-energy-proof-02/Candidate.lean\n@@ -2,3 +2,3 @@\n theorem scalar_residual_energy_bound {energy derivative : ℝ → ℝ} {a b C Q delta : ℝ}\n-    (hC : 0 ≤ C) (hQ : 0 ≤ Q) (hc : ContinuousOn energy (Icc a b))\n+    (hC : 0 < C) (hQ : 0 ≤ Q) (hc : ContinuousOn energy (Icc a b))\n     (hd : ∀ t ∈ Ico a b, HasDerivWithinAt energy (derivative t) (Ici t) t)\n",
       "impact": {
-        "precondition_change": "(hC : 0 \u2264 C) -> (hC : 0 < C)",
+        "precondition_change": "(hC : 0 ≤ C) -> (hC : 0 < C)",
         "degenerate_branch_hazard": "At C = 0, Mathlib/OAI gronwallBound_of_K_ne_0 uses (eps/K)*(exp(K*t)-1), which evaluates via 0/0 = 0 in Lean and would drop forcing term Q*(t-a) if unchecked.",
         "plain_english": "Draft stated 0 <= C while invoking a Gronwall helper requiring 0 < C (whose nonzero-rate formula divides by C); Lean rejected the weaker hypothesis and forced tightening to 0 < C."
       }
@@ -384,39 +384,39 @@
       "census_category": "arithmetic_inequality_or_decide",
       "title": "Picard outer-gate (1000+1) multiplier overshoot (+6.0 nJ: 61.006 uJ > 61 uJ)",
       "before_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/CertifiedOuterPicardGate.lean",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/CertifiedOuterPicardGate.lean",
         "sha256": "25256afbbcc5438e04496cdf8915010b65fcc090938af5058dd08d6e03690de3"
       },
       "before_log": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/compile.log",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/compile.log",
         "sha256": "58ebe5229b9da8fc31605085b81776e13d27da9045ffdbed8cdc87773be3d820"
       },
       "before_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/result.json",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-02/result.json",
         "sha256": "42c7c302c8bed567c67bdaefc76b8aa255d3ef435e231bff5f679e813af1a49c",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 177.3785
       },
       "after_lean": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/CertifiedOuterPicardGate.lean",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/CertifiedOuterPicardGate.lean",
         "sha256": "465ffbfcc0507bb3ad1b73f1e8d1e1a8ccabf0b21e84c6fee6e8b908cf528b59"
       },
       "after_receipt": {
-        "path": "/mnt/c/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/result.json",
+        "path": "archive/simjecture-artifacts/warpx-certified-picard-20261108/picard-proof-05/result.json",
         "sha256": "6995dfcefed2ecb9344bedd3250024950a5f0ec173e203a83fcbe07513881cbd",
         "checked": true,
         "status": "proved",
         "wall_seconds": 317.9774
       },
       "declarations_before": [
-        "theorem substep_position_and_energy_bounds (R b : \u211d)"
+        "theorem substep_position_and_energy_bounds (R b : ℝ)"
       ],
       "declarations_after": [
-        "theorem substep_position_and_energy_bounds (R b : \u211d)"
+        "theorem substep_position_and_energy_bounds (R b : ℝ)"
       ],
-      "compile_error_excerpt": "CertifiedOuterPicardGate.lean:115:4: error: linarith failed to find a contradiction\ncase right\nR b : \u211d\nhR0 : 0 \u2264 R\nhR : R \u2264 substepRadius\nhb0 : 0 \u2264 b\nhb : b \u2264 CertifiedParticleOutputLedger.commonBudget\nhpos_cap : numericalPosition substepRadius CertifiedParticleOutputLedger.commonBudget \u2264 615 / 1000000000\nhL : 0 \u2264 CertifiedGaussianSIUniformBounds.length\nhcoeff :\n  0 \u2264\n    2 * halfTime * CertifiedGaussianSIUniformBounds.length *\n      fieldCoefficient halfTime (13 / 4) (3 / 2) (8 * magneticCoefficient)\nhpos_mono : numericalPosition R b \u2264 numericalPosition substepRadius CertifiedParticleOutputLedger.commonBudget\nhe_mono : endpointErrorEnergy R \u2264 endpointErrorEnergy substepRadius\nhe_cap : endpointErrorEnergy substepRadius \u2264 6 / 1000000000\na\u271d : 61 / 1000000 < 1 / 1000 * (11 / 200) + (1000 + 1) * endpointErrorEnergy R\n\u22a2 False\nfailed",
-      "minimal_diff": "--- picard-proof-02/CertifiedOuterPicardGate.lean\n+++ picard-proof-05/CertifiedOuterPicardGate.lean\n@@ -2,3 +2,3 @@\n   have he_mono := endpoint_error_monotone R substepRadius hR0 hR\n-  have he_cap : endpointErrorEnergy substepRadius \u2264 (6 / 1000000000 : \u211d) := by\n+  have he_cap : endpointErrorEnergy substepRadius \u2264 (56 / 10000000000 : \u211d) := by\n     norm_num [endpointErrorEnergy, errorEnergy, substepRadius, frozenEpsilon,\n",
+      "compile_error_excerpt": "CertifiedOuterPicardGate.lean:115:4: error: linarith failed to find a contradiction\ncase right\nR b : ℝ\nhR0 : 0 ≤ R\nhR : R ≤ substepRadius\nhb0 : 0 ≤ b\nhb : b ≤ CertifiedParticleOutputLedger.commonBudget\nhpos_cap : numericalPosition substepRadius CertifiedParticleOutputLedger.commonBudget ≤ 615 / 1000000000\nhL : 0 ≤ CertifiedGaussianSIUniformBounds.length\nhcoeff :\n  0 ≤\n    2 * halfTime * CertifiedGaussianSIUniformBounds.length *\n      fieldCoefficient halfTime (13 / 4) (3 / 2) (8 * magneticCoefficient)\nhpos_mono : numericalPosition R b ≤ numericalPosition substepRadius CertifiedParticleOutputLedger.commonBudget\nhe_mono : endpointErrorEnergy R ≤ endpointErrorEnergy substepRadius\nhe_cap : endpointErrorEnergy substepRadius ≤ 6 / 1000000000\na✝ : 61 / 1000000 < 1 / 1000 * (11 / 200) + (1000 + 1) * endpointErrorEnergy R\n⊢ False\nfailed",
+      "minimal_diff": "--- picard-proof-02/CertifiedOuterPicardGate.lean\n+++ picard-proof-05/CertifiedOuterPicardGate.lean\n@@ -2,3 +2,3 @@\n   have he_mono := endpoint_error_monotone R substepRadius hR0 hR\n-  have he_cap : endpointErrorEnergy substepRadius ≤ (6 / 1000000000 : ℝ) := by\n+  have he_cap : endpointErrorEnergy substepRadius ≤ (56 / 10000000000 : ℝ) := by\n     norm_num [endpointErrorEnergy, errorEnergy, substepRadius, frozenEpsilon,\n",
       "impact": {
         "before_bound_uJ": 61.006,
         "target_uJ": 61.0,
@@ -438,41 +438,41 @@
       "census_category": "unsolved_goals",
       "title": "IEEE-754 binary64 0.01 > 1/100 rounding-direction slip (+2.0817e-19 m)",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/CertifiedEstimatorConstants.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/CertifiedEstimatorConstants.lean",
         "sha256": "1a9e6c87f80c9e634cd8a7c34099ac8ff5be521d950299522fb555836e662664"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/compile.log",
         "sha256": "8e9f70edfe427738f25348b2e0aedd25517e60aa7101234537a47a8a7ca3370a"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-01/proof/result.json",
         "sha256": "0ec7301b9d4843a8444b50a4760078d6b455d9c2c317317819fb5ec3b71f25b4",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 4.1249
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-02/proof/CertifiedEstimatorConstants.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-02/proof/CertifiedEstimatorConstants.lean",
         "sha256": "1b4576a7415c8dc6466c1f370be20ee2085d88af524f40a896dc34d03d57a14d"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-02/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/rounded-estimator-constants-02/proof/result.json",
         "sha256": "71fc33572d6b7b9f7c8969df5f959ec255cb5d230a508a9ca32c2a702a35f60b",
         "checked": true,
         "status": "proved",
         "wall_seconds": 7.3479
       },
       "declarations_before": [
-        "def length : Fin 4 \u2192 \u211d := ![(5764607523034235/576460752303423488:\u211d),(5764607523034235/1152921504606846976:\u211d),(5764607523034235/2305843009213693952:\u211d),(5764607523034235/4611686018427387904:\u211d)]",
+        "def length : Fin 4 → ℝ := ![(5764607523034235/576460752303423488:ℝ),(5764607523034235/1152921504606846976:ℝ),(5764607523034235/2305843009213693952:ℝ),(5764607523034235/4611686018427387904:ℝ)]",
         "theorem table_ranges (i : Fin 4) :"
       ],
       "declarations_after": [
-        "def length : Fin 4 \u2192 \u211d := ![(5764607523034235/576460752303423488:\u211d),(5764607523034235/1152921504606846976:\u211d),(5764607523034235/2305843009213693952:\u211d),(5764607523034235/4611686018427387904:\u211d)]",
+        "def length : Fin 4 → ℝ := ![(5764607523034235/576460752303423488:ℝ),(5764607523034235/1152921504606846976:ℝ),(5764607523034235/2305843009213693952:ℝ),(5764607523034235/4611686018427387904:ℝ)]",
         "theorem table_ranges (i : Fin 4) :"
       ],
-      "compile_error_excerpt": "CertifiedEstimatorConstants.lean:34:37: error: unsolved goals\ncase \u00ab0\u00bb\n\u22a2 False",
-      "minimal_diff": "--- rounded-estimator-constants-01/proof/CertifiedEstimatorConstants.lean\n+++ rounded-estimator-constants-02/proof/CertifiedEstimatorConstants.lean\n@@ -2,3 +2,3 @@\n theorem table_ranges (i : Fin 4) :\n-    0 < length i \u2227 length i \u2264 1/100 \u2227\n+    0 < length i \u2227 length i \u2264 1/64 \u2227\n     0 < electric_scale i \u2227 electric_scale i*(2^24:\u211d) \u2264 1/2 \u2227\n",
+      "compile_error_excerpt": "CertifiedEstimatorConstants.lean:34:37: error: unsolved goals\ncase «0»\n⊢ False",
+      "minimal_diff": "--- rounded-estimator-constants-01/proof/CertifiedEstimatorConstants.lean\n+++ rounded-estimator-constants-02/proof/CertifiedEstimatorConstants.lean\n@@ -2,3 +2,3 @@\n theorem table_ranges (i : Fin 4) :\n-    0 < length i ∧ length i ≤ 1/100 ∧\n+    0 < length i ∧ length i ≤ 1/64 ∧\n     0 < electric_scale i ∧ electric_scale i*(2^24:ℝ) ≤ 1/2 ∧\n",
       "impact": {
         "binary64_0p01_exact": "5764607523034235 / 2^59",
         "overshoot_exact": "3/14411518807585587200",
@@ -492,43 +492,43 @@
       "census_category": "type_algebra_or_ring_mismatch",
       "title": "193-bit dyadic outward enclosure overshoot on SI timestep dt <= 1/(640 c) (+5.8246e-61 s)",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/Candidate.lean",
         "sha256": "b797d808d4e7973472f448a64274fd79aba86cdca4c551a561349bc8c143d1d9"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/compile.log",
         "sha256": "71a5bd8ca3b8925e6d7d77a3f300969cfbfc29a49d3696b302774317e301368a"
       },
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-01/proof/result.json",
         "sha256": "0080e3a87a69f0e8e6e797e17359631a5e34b1c7e974d23b759e4e84b6c6235c",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 21.4198
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-02/proof/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-02/proof/Candidate.lean",
         "sha256": "ebc74133bacd4fb69360792e38cdb65a33efe70540c522502e2a893cc0e806ce"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-02/proof/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/si-core-proof-02/proof/result.json",
         "sha256": "e5c9977e982015b800e58c6af1aaa11f79b75a2af44c3826c2c4e9ab13464def",
         "checked": true,
         "status": "proved",
         "wall_seconds": 23.29
       },
       "declarations_before": [
-        "structure Domain (a : Nat \u2192 \u211d) : Prop where",
-        "lemma bound_6 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (hd : Domain a) (_hr : Rounding rnd) :",
-        "theorem composed_position_SI_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)"
+        "structure Domain (a : Nat → ℝ) : Prop where",
+        "lemma bound_6 (a : Nat → ℝ) (rnd : ℝ → ℝ) (hd : Domain a) (_hr : Rounding rnd) :",
+        "theorem composed_position_SI_error (a : Nat → ℝ) (rnd : ℝ → ℝ)"
       ],
       "declarations_after": [
-        "structure Domain (a : Nat \u2192 \u211d) : Prop where",
-        "lemma bound_6 (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d) (hd : Domain a) (_hr : Rounding rnd) :",
-        "theorem composed_position_SI_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)"
+        "structure Domain (a : Nat → ℝ) : Prop where",
+        "lemma bound_6 (a : Nat → ℝ) (rnd : ℝ → ℝ) (hd : Domain a) (_hr : Rounding rnd) :",
+        "theorem composed_position_SI_error (a : Nat → ℝ) (rnd : ℝ → ℝ)"
       ],
-      "compile_error_excerpt": "Candidate.lean:2271:36: error: Application type mismatch: The argument\n  ht.right\nhas type\n  a 6 \u2264 65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792\nbut is expected to have type\n  a 6 \u2264 1 / 191867173120\nin the application\n  mul_le_mul_of_nonneg_left ht.right",
-      "minimal_diff": "--- si-core-proof-01/proof/Candidate.lean\n+++ si-core-proof-02/proof/Candidate.lean\n@@ -2,3 +2,3 @@\n   input_5 : (-1798754748 / 1 : \u211d) \u2264 a 5 \u2227 a 5 \u2264 (1798754748 / 1 : \u211d)\n-  input_6 : (0 / 1 : \u211d) \u2264 a 6 \u2227 a 6 \u2264 (65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792 : \u211d)\n+  input_6 : (0 / 1 : \u211d) \u2264 a 6 \u2227 a 6 \u2264 (1 / 191867173120 : \u211d)\n   input_7 : (-67108864 / 1 : \u211d) \u2264 a 7 \u2227 a 7 \u2264 (67108864 / 1 : \u211d)\n@@ -47,3 +47,3 @@\n   Estimate (0 / 1 : \u211d) (65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792 : \u211d) (0 / 1 : \u211d) (e6 a) (c6 rnd a) := by\n-  exact \u27e8hd.input_6.1,hd.input_6.2,by simp [e6,c6]\u27e9\n+  exact \u27e8hd.input_6.1,hd.input_6.2.trans (by norm_num),by simp [e6,c6]\u27e9\n def e7 (a : Nat \u2192 \u211d) : \u211d := a 7\n",
+      "compile_error_excerpt": "Candidate.lean:2271:36: error: Application type mismatch: The argument\n  ht.right\nhas type\n  a 6 ≤ 65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792\nbut is expected to have type\n  a 6 ≤ 1 / 191867173120\nin the application\n  mul_le_mul_of_nonneg_left ht.right",
+      "minimal_diff": "--- si-core-proof-01/proof/Candidate.lean\n+++ si-core-proof-02/proof/Candidate.lean\n@@ -2,3 +2,3 @@\n   input_5 : (-1798754748 / 1 : ℝ) ≤ a 5 ∧ a 5 ≤ (1798754748 / 1 : ℝ)\n-  input_6 : (0 / 1 : ℝ) ≤ a 6 ∧ a 6 ≤ (65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792 : ℝ)\n+  input_6 : (0 / 1 : ℝ) ≤ a 6 ∧ a 6 ≤ (1 / 191867173120 : ℝ)\n   input_7 : (-67108864 / 1 : ℝ) ≤ a 7 ∧ a 7 ≤ (67108864 / 1 : ℝ)\n@@ -47,3 +47,3 @@\n   Estimate (0 / 1 : ℝ) (65431742525969006822002313172014345838946558035 / 12554203470773361527671578846415332832204710888928069025792 : ℝ) (0 / 1 : ℝ) (e6 a) (c6 rnd a) := by\n-  exact ⟨hd.input_6.1,hd.input_6.2,by simp [e6,c6]⟩\n+  exact ⟨hd.input_6.1,hd.input_6.2.trans (by norm_num),by simp [e6,c6]⟩\n def e7 (a : Nat → ℝ) : ℝ := a 7\n",
       "impact": {
         "exact_si_dt_cap": "1 / (640 * 299792458) = 1 / 191867173120 s",
         "dyadic_enclosure": "65431742525969006822002313172014345838946558035 / 2^193 s",
@@ -548,43 +548,43 @@
       "census_category": "pre_receipt_dev_check (excluded from 428 strict result.json fails)",
       "title": "80-bit dyadic outward enclosure silently substituted for exact dt <= 3/10 (+1.6544e-25)",
       "before_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-02/Development.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-02/Development.lean",
         "sha256": "46fb4a7b647fec1ea063245d930bdc74bb1b2e652f341bdc1c86e932031eed58"
       },
       "before_log": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-02/compile.log",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-02/compile.log",
         "sha256": "2b95174c9e2b3889a6aa363d775c26d448579653577585c5ce3a2e4dc42e243c"
       },
       "before_receipt": null,
       "after_dev_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-03/Development.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/trace-semantics-dev-03/Development.lean",
         "sha256": "6d75109c5b8cdb651e6f1e560610dba7b3a8cb9dde42c3c0bf964fec94ddd8c7"
       },
       "after_lean": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/generated-trace-proof-06/Candidate.lean",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/generated-trace-proof-06/Candidate.lean",
         "sha256": "8f5d146f0af575edf434acb207cc1782eae87c5c27962175a57ebe740e5f713c"
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/generated-trace-proof-06/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/generated-trace-proof-06/result.json",
         "sha256": "efeacb826af9cc941dc9c9b8934aa85c5efb30ede315dbdaad255cb9835c788a",
         "checked": true,
         "status": "proved",
         "wall_seconds": 129.1648
       },
       "declarations_before": [
-        "theorem computed_half_in_stage_domain (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)",
-        "theorem composed_boris_position_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)"
+        "theorem computed_half_in_stage_domain (a : Nat → ℝ) (rnd : ℝ → ℝ)",
+        "theorem composed_boris_position_error (a : Nat → ℝ) (rnd : ℝ → ℝ)"
       ],
       "declarations_after": [
-        "theorem computed_half_in_stage_domain (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)",
-        "theorem composed_boris_position_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)"
+        "theorem computed_half_in_stage_domain (a : Nat → ℝ) (rnd : ℝ → ℝ)",
+        "theorem composed_boris_position_error (a : Nat → ℝ) (rnd : ℝ → ℝ)"
       ],
       "declarations_sealed": [
-        "theorem computed_half_in_stage_domain (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)",
-        "theorem composed_boris_position_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)"
+        "theorem computed_half_in_stage_domain (a : Nat → ℝ) (rnd : ℝ → ℝ)",
+        "theorem composed_boris_position_error (a : Nat → ℝ) (rnd : ℝ → ℝ)"
       ],
-      "compile_error_excerpt": "Development.lean:702:4: error: linarith failed to find a contradiction\ncase hh.h\na : \u2115 \u2192 \u211d\nrnd : \u211d \u2192 \u211d\nhd : Domain a\nhr : Rounding rnd\nhold : \u2016oldMomentum a\u2016 \u2264 6\nht : 0 \u2264 a 9 \u2227 a 9 \u2264 362677745884388752411853 / 1208925819614629174706176\na\u271d : 3 / 20 < a 9 / 2\n\u22a2 False\nfailed",
-      "minimal_diff": "--- trace-semantics-dev-02/Development.lean\n+++ trace-semantics-dev-03/Development.lean\n@@ -1,3 +1,4 @@\n theorem computed_half_in_stage_domain (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)\n-    (hd : Domain a) (hr : Rounding rnd) (hold : \u2016oldMomentum a\u2016 \u2264 6) :\n+    (hd : Domain a) (hr : Rounding rnd) (hold : \u2016oldMomentum a\u2016 \u2264 6)\n+    (hdt : a 9 \u2264 3/10) :\n     \u2016halfComputed a rnd\u2016 \u2264 7 := by\n@@ -8,3 +9,3 @@\n   \u00b7 rw [abs_of_nonneg (by linarith : 0 \u2264 a 9/2)]\n-    linarith [ht.2]\n+    linarith [hdt]\n   \u00b7 norm_num\n@@ -17,3 +18,4 @@\n theorem composed_boris_position_error (a : Nat \u2192 \u211d) (rnd : \u211d \u2192 \u211d)\n-    (hd : Domain a) (hr : Rounding rnd) (hw : suppliedHalf a=halfComputed a rnd) :\n+    (hd : Domain a) (hr : Rounding rnd) (hw : suppliedHalf a=halfComputed a rnd)\n+    (hdt : a 9 \u2264 3/10) :\n     \u2016positionComputed a rnd-positionFromHalf (oldPosition a) (oldMomentum a) (a 9)\n@@ -30,3 +32,3 @@\n     (half_boris_error a rnd hd hr) hp\n-  have hm := mul_le_mul_of_nonneg_right ht.2\n+  have hm := mul_le_mul_of_nonneg_right hdt\n     (by norm_num : (0:\u211d) \u2264 3588658742899/1208925819614629174706176)\n",
+      "compile_error_excerpt": "Development.lean:702:4: error: linarith failed to find a contradiction\ncase hh.h\na : ℕ → ℝ\nrnd : ℝ → ℝ\nhd : Domain a\nhr : Rounding rnd\nhold : ‖oldMomentum a‖ ≤ 6\nht : 0 ≤ a 9 ∧ a 9 ≤ 362677745884388752411853 / 1208925819614629174706176\na✝ : 3 / 20 < a 9 / 2\n⊢ False\nfailed",
+      "minimal_diff": "--- trace-semantics-dev-02/Development.lean\n+++ trace-semantics-dev-03/Development.lean\n@@ -1,3 +1,4 @@\n theorem computed_half_in_stage_domain (a : Nat → ℝ) (rnd : ℝ → ℝ)\n-    (hd : Domain a) (hr : Rounding rnd) (hold : ‖oldMomentum a‖ ≤ 6) :\n+    (hd : Domain a) (hr : Rounding rnd) (hold : ‖oldMomentum a‖ ≤ 6)\n+    (hdt : a 9 ≤ 3/10) :\n     ‖halfComputed a rnd‖ ≤ 7 := by\n@@ -8,3 +9,3 @@\n   · rw [abs_of_nonneg (by linarith : 0 ≤ a 9/2)]\n-    linarith [ht.2]\n+    linarith [hdt]\n   · norm_num\n@@ -17,3 +18,4 @@\n theorem composed_boris_position_error (a : Nat → ℝ) (rnd : ℝ → ℝ)\n-    (hd : Domain a) (hr : Rounding rnd) (hw : suppliedHalf a=halfComputed a rnd) :\n+    (hd : Domain a) (hr : Rounding rnd) (hw : suppliedHalf a=halfComputed a rnd)\n+    (hdt : a 9 ≤ 3/10) :\n     ‖positionComputed a rnd-positionFromHalf (oldPosition a) (oldMomentum a) (a 9)\n@@ -30,3 +32,3 @@\n     (half_boris_error a rnd hd hr) hp\n-  have hm := mul_le_mul_of_nonneg_right ht.2\n+  have hm := mul_le_mul_of_nonneg_right hdt\n     (by norm_num : (0:ℝ) ≤ 3588658742899/1208925819614629174706176)\n",
       "impact": {
         "dyadic_dt_cap": "362677745884388752411853 / 2^80",
         "overshoot_exact": "1/6044629098073145873530880",
@@ -600,28 +600,28 @@
       "provenance_class": "kernel_proved_diagnostic_theorem",
       "files": [
         {
-          "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/benchmark/lean/PulseOmission.lean",
+          "path": "lean/PulseOmission.lean",
           "sha256": "e26857db27a16187435d4c82059aa5ede7b422c955064662bfe7bee61554a897"
         },
         {
-          "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/benchmark/lean/FluxAssembly.lean",
+          "path": "lean/FluxAssembly.lean",
           "sha256": "0037ca198dbd766d71e0e3f1f6a35c4543c05a242f7d462bcf8092dcbdfc89a5"
         },
         {
-          "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/benchmark/lean/FluxAssemblyData.lean",
+          "path": "lean/FluxAssemblyData.lean",
           "sha256": "301e78d501c41caa53f37903da1a4f6fe775079a4e6b060e330cd130b21c8c22"
         },
         {
-          "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/benchmark/results/reproduction/proof/result.json",
+          "path": "benchmark/results/reproduction/proof/result.json",
           "sha256": "f84aec3fe71505a4d181b9d55a3b6c2b9d7de83e863a3851ea2c85e855a8a022"
         }
       ],
       "declarations": [
-        "noncomputable def selfFloor : \u211d := 7123582225812964137546875 / 2417851639229258349412352",
-        "noncomputable def mixedFloor : \u211d := 48935613665515549832296875 / 1208925819614629174706176",
-        "theorem terminal_omission {n b s x p : \u211d}",
+        "noncomputable def selfFloor : ℝ := 7123582225812964137546875 / 2417851639229258349412352",
+        "noncomputable def mixedFloor : ℝ := 48935613665515549832296875 / 1208925819614629174706176",
+        "theorem terminal_omission {n b s x p : ℝ}",
         "theorem terminal_knots :",
-        "theorem terminal_pulse_gap_joules {n b s x p : \u211d}"
+        "theorem terminal_pulse_gap_joules {n b s x p : ℝ}"
       ],
       "has_failed_simjecture_lean_draft": false,
       "impact": {
@@ -639,60 +639,60 @@
       "provenance_class": "cpp_audit_plus_diagnostic_theorem_tactic_only_fail",
       "files": [
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-review-01/result.json",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-review-01/result.json",
           "sha256": "523f8f572c1226759ad6f6fcee6c7f4655201301a226edb36b559ff8ddfa47c9"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/Candidate.lean",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/Candidate.lean",
           "sha256": "6d8550743ac9c7b39f44dcfd006bbe61ac06c329f0435fa81e5fd52be431eadb"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/compile.log",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/compile.log",
           "sha256": "6f8b83a3764f30e8c9be04dda5cc11517dc43f437a108cafa2aff2aa370ccc91"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/result.json",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/result.json",
           "sha256": "49180902c677a006b8e8aff2dbd7a27f2c312df02960a234da2b84c3726d3506"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/Candidate.lean",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/Candidate.lean",
           "sha256": "6866389e8f42c44c073180218155d44a555eef80a379e6906093de561e9d5902"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/result.json",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/result.json",
           "sha256": "136765ea550b4ef1690c02696c2ddea6f4c842acb1f178da7c3a785cffb36d70"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-control-analysis-01/result.json",
+          "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-control-analysis-01/result.json",
           "sha256": "8459e49fae05358e6ece4bac28a690f95de5f7d5d7ec874f8eb74327fea5f8df"
         },
         {
-          "path": "/home/tomzhu0225/src/simjecture/research/evaluations/warpx-certified-particle-20261103/warpx_igf_research_correction.patch",
+          "path": "archive/simjecture/research/evaluations/warpx-certified-particle-20261103/warpx_igf_research_correction.patch",
           "sha256": "bb0931d3b9856546852d70b62811cac63a2ed9e1adad917fa54778840d397813"
         }
       ],
       "before_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-01/result.json",
         "sha256": "49180902c677a006b8e8aff2dbd7a27f2c312df02960a234da2b84c3726d3506",
         "checked": false,
         "status": "undecided",
         "wall_seconds": 3.4232
       },
       "after_receipt": {
-        "path": "/home/tomzhu0225/src/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/result.json",
+        "path": "archive/simjecture/artifacts/warpx-certified-particle/20261103/initialization-operator-proof-02/result.json",
         "sha256": "136765ea550b4ef1690c02696c2ddea6f4c842acb1f178da7c3a785cffb36d70",
         "checked": true,
         "status": "proved",
         "wall_seconds": 6.8962
       },
       "declarations": [
-        "def diagonalSource (beta : Fin 3 \u2192 \u211d) (H : Fin 3 \u2192 Fin 3 \u2192 \u211d) : \u211d :=",
-        "def electricDivergence (beta : Fin 3 \u2192 \u211d) (H : Fin 3 \u2192 Fin 3 \u2192 \u211d) : \u211d :=",
-        "theorem omitted_mixed_terms (beta : Fin 3 \u2192 \u211d) (H : Fin 3 \u2192 Fin 3 \u2192 \u211d)",
+        "def diagonalSource (beta : Fin 3 → ℝ) (H : Fin 3 → Fin 3 → ℝ) : ℝ :=",
+        "def electricDivergence (beta : Fin 3 → ℝ) (H : Fin 3 → Fin 3 → ℝ) : ℝ :=",
+        "theorem omitted_mixed_terms (beta : Fin 3 → ℝ) (H : Fin 3 → Fin 3 → ℝ)",
         "theorem off_axis_counterexample :"
       ],
       "theorem_statements_identical_01_vs_02": true,
-      "compile_error_excerpt": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nCandidate.lean:17:73: error: unsolved goals\nbeta : Fin 3 \u2192 \u211d\nH : Fin 3 \u2192 Fin 3 \u2192 \u211d\nh01 : H 1 0 = H 0 1\nh02 : H 2 0 = H 0 2\nh12 : H 2 1 = H 1 2",
+      "compile_error_excerpt": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nCandidate.lean:17:73: error: unsolved goals\nbeta : Fin 3 → ℝ\nH : Fin 3 → Fin 3 → ℝ\nh01 : H 1 0 = H 0 1\nh02 : H 2 0 = H 0 2\nh12 : H 2 1 = H 1 2",
       "minimal_diff": "--- initialization-operator-proof-01/Candidate.lean\n+++ initialization-operator-proof-02/Candidate.lean\n@@ -17,3 +17,4 @@\n       2*(beta 0*beta 1*H 0 1+beta 0*beta 2*H 0 2+beta 1*beta 2*H 1 2) := by\n-  simp only [electricDivergence,diagonalSource,Fin.sum_univ_succ,h01,h02,h12]\n+  norm_num [electricDivergence,diagonalSource,Fin.sum_univ_succ]\n+  rw [h01,h02,h12]\n   ring\n",
       "impact": {
         "interior_gauss_none_V_per_m2": 30275373.388839632,

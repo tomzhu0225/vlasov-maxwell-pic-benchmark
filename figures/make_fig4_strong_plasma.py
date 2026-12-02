@@ -33,7 +33,7 @@ def panel_a(ax, runs):
             label="Exact reference", zorder=5)
     ax.annotate("", xy=(16.9, ref), xytext=(16.9, 100),
                 arrowprops=dict(arrowstyle="<->", color=S.INK, lw=0.6, shrinkA=0, shrinkB=0))
-    ax.text(16.6, 103, "Radiated\nout of box", fontsize=S.FS_S, ha="right", va="bottom",
+    ax.text(16.6, 103, "Energy\noutflow", fontsize=S.FS_S, ha="right", va="bottom",
             linespacing=1.1)
     ax.set_xlim(0, 17.6); ax.set_xticks([0, 4, 8, 12, 16])
     ax.set_ylim(0, 125); ax.set_yticks([0, 25, 50, 75, 100])
@@ -113,7 +113,7 @@ def panel_c(ax, p4):
     ax.set_xticks(x, labels=[f"{k:.0f}%" for k in kin]); ax.tick_params(axis="x", length=0)
     ax.set_xlabel("Energy exchanged with particles")
     ax.set_ylim(0, 0.4); ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4])
-    ax.set_ylabel("Max. box-energy error (%)")
+    ax.set_ylabel("Max. energy error (%)")
     ax.legend(loc="upper left", handlelength=1.0, handletextpad=0.5)
     S.axes(ax)
 
@@ -125,7 +125,7 @@ def panel_d(ax1, ax2, p4_raw, p4):
     ubal = [100 * p4[k]["builtin_max_Ubal_rel"] for k in ("B3_strong_h4_dt05", "C1_strong_L80_h4")]
     x = np.arange(2); w = 0.34
     ax1.bar(x - w / 2, ubal, w * 0.94, color=S.LIGHT, label="Energy balance", zorder=3)
-    ax1.bar(x + w / 2, probe, w * 0.94, color=[S.BLUE, S.VERM], zorder=3)
+    ax1.bar(x + w / 2, probe, w * 0.94, color=S.VERM, zorder=3)
     ax1.set_xticks(x, labels=["160 mm", "80 mm"]); ax1.tick_params(axis="x", length=0)
     ax1.set_xlabel("Computational box")
     ax1.set_ylim(0, 10); ax1.set_yticks([0, 2, 4, 6, 8]); ax1.set_ylabel("Max. error (%)")
@@ -140,7 +140,7 @@ def panel_d(ax1, ax2, p4_raw, p4):
     ax2.set_xticks(np.arange(3), labels=["5 mm", "2.5 mm", "Extrap."])
     ax2.tick_params(axis="x", length=0, labelsize=S.FS_S - 0.5)
     ax2.set_xlabel("Mesh")
-    ax2.set_ylim(0, 50); ax2.set_ylabel("Error in radiated energy (%)")
+    ax2.set_ylim(0, 50); ax2.set_ylabel("Error in energy outflow (%)")
     S.axes(ax2)
 
 

@@ -136,7 +136,7 @@
     }
   },
   "openpmd_export": {
-    "path": "/home/tomzhu0225/src/publications/papers/certified_scientific_solvers_ncs/research/path2-explore/wave2-warpx-divcleaner/projected_B_L42_h1.5.h5",
+    "path": "campaigns/divcleaner/projected_B_L42_h1.5.h5",
     "L_um": 42.0,
     "h_um": 1.5,
     "grid_n": 56,
