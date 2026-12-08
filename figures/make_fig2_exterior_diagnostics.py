@@ -86,8 +86,9 @@ def panel_b(ax):
     ax.set(ylim=(-72, 58), yticks=[-60, -30, 0, 30], xlim=(0, 48), xticks=[0, 12, 24, 36, 48])
     ax.set_ylabel(r"$B_z$ at $p_-$ ($\mu$T)")
     ax.set_xlabel(r"Light travel $ct$ (mm)")
-    leg = ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0), labelspacing=0.25,
-                    handlelength=1.8, borderaxespad=0.3, frameon=True, facecolor="white",
+    leg = ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.0), fontsize=S.FS_S - 0.6,
+                    labelspacing=0.25, handlelength=1.2, handletextpad=0.38,
+                    borderpad=0.22, borderaxespad=0.25, frameon=True, facecolor="white",
                     edgecolor="none", framealpha=0.96)
     leg.set_zorder(10)
     S.axes(ax)
@@ -140,13 +141,13 @@ def panel_d(ax):
     ax.axvline(1.54, color=S.GREY, lw=0.6, ls=(0, (2.5, 2)), zorder=1)
     ax.set_yscale("log"); ax.set_ylim(1e-14, 25)
     ax.set_yticks([1e-14, 1e-10, 1e-6, 1e-2, 1.0])
-    ax.set_xlim(-0.48, 2.74)
+    ax.set_xlim(-0.48, 2.86)
     ax.set_xticks([0.0, 1.0, x_pmc],
-                  labels=["PEC, $B_n\\neq0$:\n$\\nabla\\cdot B$",
-                          "PEC, $B_n=0$:\n$\\nabla\\cdot B$",
+                  labels=["PEC, $B_n\\neq0$:\n$\\mathsf{\\nabla\\cdot}B$",
+                          "PEC, $B_n=0$:\n$\\mathsf{\\nabla\\cdot}B$",
                           "PMC:\nnear-wall $|B_t|$"])
     ax.tick_params(axis="x", length=0)
-    ax.set_ylabel(r"Normalized $|\nabla\cdot B|$")
+    ax.set_ylabel(r"Normalized $|\mathsf{\nabla\cdot}B|$")
     ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.56, 1.17), columnspacing=0.55,
               handlelength=0.85, handletextpad=0.28)
     S.axes(ax)
@@ -155,12 +156,15 @@ def panel_d(ax):
     for i, k in enumerate(("Uncleaned", "WarpX cleaner", "With fix (PR #7586)")):
         ax_r.bar(x_pmc + (i - 1) * w, pmc_bt[k], w * 0.90, color=cols[k], zorder=3)
     exact_bt = 0.5 * (np.cos(np.pi / 16.0) ** 2) * np.sin(np.pi / 16.0)
-    ax_r.plot([1.68, 2.66], [exact_bt, exact_bt], color=S.INK, lw=0.8, ls=(0, (2.5, 1.5)), zorder=5)
-    ax_r.text(2.47, exact_bt + 0.025, "Exact\n($h/2$)", fontsize=S.FS_S - 0.6,
+    ax_r.plot([1.68, 2.78], [exact_bt, exact_bt], color=S.INK, lw=0.8, ls=(0, (2.5, 1.5)), zorder=5)
+    ax_r.text(2.61, exact_bt + 0.025, "Exact\n($h/2$)", fontsize=S.FS_S - 0.7,
               color=S.INK, ha="center", va="bottom", linespacing=1.05, zorder=6)
-    ax_r.text(2.14, 0.70, r"$\nabla\!\cdot\!B=1.5\times10^{-13}$", fontsize=S.FS_S - 0.8,
-              color=S.BLUE, ha="center", va="top", zorder=6)
-    ax_r.set_ylim(0.0, 0.72)
+    ax_r.text(2.22, 0.765, "Fixed:\n" + r"$\mathsf{\nabla\!\cdot\!}B=1.5\times10^{-13}$",
+              fontsize=S.FS_S - 1.0, color=S.BLUE, ha="center", va="top",
+              linespacing=1.05, zorder=6)
+    ax_r.plot([x_pmc + w, x_pmc + w], [pmc_bt["With fix (PR #7586)"] + 0.015, 0.605],
+              color=S.BLUE, lw=0.65, zorder=5)
+    ax_r.set_ylim(0.0, 0.78)
     ax_r.set_yticks([0.0, 0.2, 0.4, 0.6])
     ax_r.set_ylabel(r"Near-wall $|B_t|/B_{\rm ref}$")
     ax_r.spines["top"].set_visible(False)

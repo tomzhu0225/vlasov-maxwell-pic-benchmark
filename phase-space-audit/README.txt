@@ -80,7 +80,7 @@ Formal replay uses the original release's OpenAI object tree and Mathlib:
 
 Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, and the OpenAI
 sources at 4eaee87548250b2682affda7d05d947c05554bae match the benchmark release
-(https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/tag/v2.0.2).
+(https://github.com/tomzhu0225/vlasov-maxwell-pic-benchmark/releases/tag/v2.0.3).
 The files WithinFlow.lean and RetardedPhaseDomain.lean provide the imported phase
 change of variables and characteristic transport. The new Lean module checks
 the all-space 3D implication and the count argument. The periodic 1D reduction

@@ -115,6 +115,7 @@ def panel_d(ax, w2, ctrl):
     ts = [0, 4, 8, 12, 16]
     tr = lambda rec: [100 * rec["occupancy_6d"]["scores"]["raw"][f"ct{t}_h4"]["excess_lo"] for t in ts]
     ax.axhline(0.5, color=S.INK, ls=(0, (3, 2)), lw=0.6, zorder=2)
+    ax.text(16.4, 0.62, "0.5% tolerance", fontsize=S.FS_S - 0.5, ha="right", va="bottom", zorder=4)
     ax.plot(ts, tr(w2["L2_ep_h1p0_131k"]), color=UNM, lw=1.2, marker="^", ms=3.5,
             label="Unmerged, 131k", zorder=3)
     ax.plot(ts, tr(ctrl["L_eq16k_unmerged"]), color=CTRL, lw=1.2, ls=(0, (4, 2)), marker="s",
@@ -127,7 +128,7 @@ def panel_d(ax, w2, ctrl):
     ax.spines["left"].set_bounds(0, 8)
     ax.legend(loc="upper right", handlelength=2.0, labelspacing=0.3)
     S.axes(ax)
-    ins = ax.inset_axes([0.55, 0.16, 0.41, 0.30])
+    ins = ax.inset_axes([0.56, 0.215, 0.40, 0.265])
     hs = [2, 4, 6]
     ins.semilogy(hs, [marker_floor(h, Fraction(1, 200)) for h in hs], color=S.INK,
                  marker="o", ms=3.2, lw=1.0)

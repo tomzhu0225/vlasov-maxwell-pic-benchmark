@@ -1,4 +1,4 @@
-Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" (v2.0.2)
+Reproducing "Reusing formal Vlasov--Maxwell proofs to audit plasma simulations" (v2.0.3)
 =======================================================================================
 
 System requirements:

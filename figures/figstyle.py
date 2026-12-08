@@ -35,6 +35,8 @@ def apply():
         "font.family": "Liberation Sans", "font.size": FS,
         "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans",
         "mathtext.it": "Liberation Sans:italic", "mathtext.bf": "Liberation Sans:bold",
+        "mathtext.sf": "DejaVu Sans", "mathtext.cal": "Liberation Sans:italic",
+        "mathtext.fallback": "stixsans",
         "axes.labelsize": FS, "xtick.labelsize": FS_S, "ytick.labelsize": FS_S,
         "legend.fontsize": FS_S, "axes.labelcolor": INK, "text.color": INK,
         "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK,

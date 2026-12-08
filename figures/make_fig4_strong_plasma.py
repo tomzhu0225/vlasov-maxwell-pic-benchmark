@@ -50,7 +50,7 @@ ROWS = [("Clean runs (3)", ("L1_ep_ref_h075", "L2_ep_h1p0_131k", "L8_pair_34pct"
         ("Pointwise field init.", ("L4_ep_point_init",)),
         ("Tight box, absorbing", ("L3_ep_tight_L24",)),
         ("Tight box, PEC", ("L3b_ep_pec_L24",))]
-COLS = ["Energy\nbalance", "$\\nabla\\cdot B$", "Initial\nenergy", "Box\nenergy",
+COLS = ["Energy\nbalance", "$\\mathsf{\\nabla\\cdot}B$", "Initial\nenergy", "Box\nenergy",
         "Axial\nfield", "Phase\ncap"]
 
 
@@ -80,7 +80,7 @@ def panel_b(ax, runs):
         for j in range(len(COLS)):
             vals = [f[j] for f in fl]
             if all(v is None for v in vals):
-                ax.text(j, i, "–", ha="center", va="center", color=S.LIGHT, fontsize=S.FS)
+                ax.text(j, i, "–", ha="center", va="center", color="#595959", fontsize=S.FS)
                 continue
             caught = any(bool(v) for v in vals)
             col = (S.GREY if j < 2 else S.VERM) if caught else "white"
@@ -94,12 +94,15 @@ def panel_b(ax, runs):
         ax.plot([x0, x1], [-1.95, -1.95], color=S.INK, lw=0.5)
     handles = [Line2D([], [], marker="o", ls="none", ms=5.5, mfc=S.GREY, mec="none",
                       label="Standard catch"),
+               Line2D([], [], marker="o", ls="none", ms=4.2, mfc="white", mec=S.LIGHT,
+                      label="Passed"),
                Line2D([], [], marker="o", ls="none", ms=5.5, mfc=S.VERM, mec="none",
                       label="Proof-derived catch"),
-               Line2D([], [], marker="o", ls="none", ms=4.2, mfc="white", mec=S.LIGHT,
-                      label="Passed")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.74, 0.575), ncol=3,
-              columnspacing=0.75, handletextpad=0.3, bbox_transform=ax.figure.transFigure)
+               Line2D([], [], marker="_", ls="none", ms=6.5, mew=1.3, color="#595959",
+                      label="Not measured")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.74, 0.592), ncol=2,
+              columnspacing=1.2, labelspacing=0.32, handletextpad=0.35,
+              bbox_transform=ax.figure.transFigure)
 
 
 def panel_c(ax, p4):

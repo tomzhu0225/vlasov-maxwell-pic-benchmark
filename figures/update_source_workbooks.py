@@ -149,7 +149,7 @@ def main():
 
     # Figure 1: Trust-boundary evidentiary ledger
     rows_f1 = [
-        ["Tier A", "Lean 4.34.1 kernel", "LocalizedWindow, SignedExterior, YeeAxial, PhaseOccupancy, PhaseOccupancyExt, FluxAssembly, FluxAssemblyData, PulseOmission (+ 8 Certified* deps; 16 modules in v2.0.2)", "Zero sorry; standard axioms only"],
+        ["Tier A", "Lean 4.34.1 kernel", "LocalizedWindow, SignedExterior, YeeAxial, PhaseOccupancy, PhaseOccupancyExt, FluxAssembly, FluxAssemblyData, PulseOmission (+ 8 Certified* deps; 16 modules in v2.0.3)", "Zero sorry; standard axioms only"],
         ["Tier B", "Outward interval / exact rational", "python-flint 0.8.0 (FLINT 3.3.1 Arb; pulse-driven & pair), exact Fraction causal windows & 6D scoring, mpmath.iv & FLINT/Arb MJ caps", "Sound outward rounding outside Lean"],
         ["Tier C", "Executable solver readouts", "Smilei v5.1, WarpX 26.07/26.11, cf55333 & PR #7586, 1D1V Eulerian FV, equal-N unmerged controls (within 3%; subsample for tst1d_17)", "Deterministic replay from pinned builds"],
         ["Tier D", "Analytic premises & bridges", "Finite-horizon C2 continuation on [0, T], continuum-to-discrete gap, finite/periodic Yee lattice, multi-species & SI liftings, multi-D superlevel Jacobians, periodic flow reductions, Arb-to-Lean gap", "Explicitly recorded modeling assumptions"],

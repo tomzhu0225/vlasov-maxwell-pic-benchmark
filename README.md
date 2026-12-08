@@ -1,4 +1,4 @@
-# Vlasov–Maxwell plasma solver benchmark (v2.0.2)
+# Vlasov–Maxwell plasma solver benchmark (v2.0.3)
 
 Companion software, Lean 4 formal proofs, archived campaign outputs, and figure-reproduction scripts for *Reusing formal Vlasov–Maxwell proofs to audit plasma simulations*.
 
